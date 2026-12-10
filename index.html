@@ -2,208 +2,208 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Война и Мир - Полная версия</title>
+<title>Война и Мир</title>
 <style>
-  body { background-color: #1a1a2e; color: white; font-family: Arial, sans-serif; margin: 0; overflow: hidden; }
-  h1 { font-size: 42px; margin-bottom: 20px; color: #e94560; text-transform: uppercase; letter-spacing: 2px; }
-  h2 { font-size: 24px; margin-bottom: 15px; color: #0f3460; }
-  h3 { font-size: 18px; margin-bottom: 10px; color: #4ade80; }
-  .menu-btn { background-color: #16213e; color: white; border: 2px solid #0f3460; padding: 12px 20px; font-size: 16px; margin: 8px; width: 260px; cursor: pointer; border-radius: 8px; transition: 0.3s; }
-  .menu-btn:hover { background-color: #0f3460; transform: scale(1.05); }
-  .channel-btn { background-color: #e94560; border-color: #e94560; }
-  .start-btn { background-color: #4ade80; border-color: #4ade80; color: #1a1a2e; font-weight: bold; font-size: 18px; }
-  .back-btn { background-color: #e94560; border-color: #e94560; margin-top: 15px; }
-  .screen { display: none; width: 100%; height: 100vh; }
-  .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .player-item { padding: 8px; margin: 5px 0; background: rgba(255,255,255,0.1); border-radius: 6px; text-align: left; width: 200px; }
-  .player-item.me { background: rgba(74, 222, 128, 0.2); border: 1px solid #4ade80; }
-  .game-screen { position: relative; background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); }
-  .game-header { position: absolute; top: 10px; left: 10px; background: rgba(22, 33, 62, 0.95); padding: 10px 15px; border-radius: 8px; border: 2px solid #e94560; z-index: 100; max-width: 300px; }
-  .game-header h3 { margin: 0 0 5px 0; font-size: 18px; color: #e94560; }
-  .game-header p { margin: 2px 0; font-size: 12px; }
-  .players-in-game { position: absolute; top: 10px; right: 10px; background: rgba(22, 33, 62, 0.95); padding: 10px; border-radius: 8px; border: 2px solid #fbbf24; z-index: 100; min-width: 150px; max-height: 200px; overflow-y: auto; }
-  .players-in-game h4 { margin: 0 0 5px 0; color: #fbbf24; font-size: 14px; }
-  .map-container { width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; }
-  svg { width: 95%; height: 90%; }
-  .country-path { fill: #533483; stroke: #0f3460; stroke-width: 1; cursor: pointer; transition: 0.3s; }
-  .country-path:hover { fill: #7b2cbf; stroke: #e94560; stroke-width: 2; }
-  .country-path.player { fill: #e94560; stroke: #fff; stroke-width: 2; }
-  .country-path.friend { fill: #fbbf24; stroke: #fff; stroke-width: 2; cursor: crosshair; }
-  .country-path.ally { fill: #4ade80; stroke: #fff; stroke-width: 2; }
-  .country-path.hostile { fill: #dc2626; stroke: #fff; stroke-width: 2; cursor: crosshair; }
-  #newsBanner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #fbbf24; color: #1a1a2e; padding: 8px 15px; border-radius: 8px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: none; z-index: 150; }
-  #votingGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 60vh; overflow-y: auto; padding: 10px; background: rgba(22, 33, 62, 0.9); border-radius: 10px; border: 2px solid #0f3460; }
-  .vote-btn { background: #16213e; color: white; border: 1px solid #0f3460; padding: 8px; font-size: 12px; cursor: pointer; border-radius: 4px; transition: 0.2s; }
-  .vote-btn:hover { background: #4ade80; color: #1a1a2e; }
-  .vote-btn.taken { background: #e94560; cursor: not-allowed; opacity: 0.5; }
-  .vote-btn.selected { background: #4ade80; color: #1a1a2e; border: 2px solid #fff; }
-  textarea { width: 100%; max-width: 400px; height: 120px; padding: 10px; font-size: 14px; background: #16213e; border: 2px solid #0f3460; color: white; border-radius: 8px; resize: none; margin-bottom: 10px; }
-  input[type="password"], input[type="text"] { width: 100%; max-width: 250px; padding: 10px; font-size: 16px; background: #16213e; border: 2px solid #0f3460; color: white; border-radius: 6px; text-align: center; margin-bottom: 10px; }
-  .save-indicator { position: absolute; bottom: 10px; left: 10px; background: rgba(74, 222, 128, 0.2); padding: 5px 10px; border-radius: 5px; font-size: 12px; color: #4ade80; }
-  .action-menu { position: absolute; background: rgba(22, 33, 62, 0.98); padding: 15px; border-radius: 10px; border: 2px solid #0f3460; z-index: 200; display: none; min-width: 200px; }
-  .action-menu button { display: block; width: 100%; margin: 5px 0; padding: 10px; background: #16213e; color: white; border: 1px solid #0f3460; border-radius: 5px; cursor: pointer; }
-  .action-menu button:hover { background: #0f3460; }
-  .action-menu button.attack { background: #e94560; }
-  .action-menu button.ally { background: #4ade80; color: #1a1a2e; }
-  .panel-btn { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(22, 33, 62, 0.95); padding: 10px; border-radius: 10px; border: 2px solid #0f3460; z-index: 100; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .panel-btn button { padding: 10px 20px; background: #16213e; color: white; border: 2px solid #0f3460; border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .panel-btn button:hover { background: #0f3460; }
-  .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 250; display: none; align-items: center; justify-content: center; }
-  .modal.active { display: flex; }
-  .modal-content { background: #1a1a2e; padding: 30px; border-radius: 15px; border: 2px solid #0f3460; max-width: 500px; max-height: 80vh; overflow-y: auto; }
-  .modal-content h2 { margin-top: 0; }
-  .modal-content button { margin: 5px; padding: 10px 20px; background: #16213e; color: white; border: 2px solid #0f3460; border-radius: 8px; cursor: pointer; }
-  .modal-content button:hover { background: #0f3460; }
-  .relations-list { max-height: 300px; overflow-y: auto; margin: 10px 0; }
-  .relation-item { padding: 8px; margin: 5px 0; background: rgba(255,255,255,0.05); border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
-  .relation-bar { width: 100px; height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
-  .relation-fill { height: 100%; transition: width 0.3s; }
-  .relation-fill.good { background: #4ade80; }
-  .relation-fill.neutral { background: #fbbf24; }
-  .relation-fill.bad { background: #e94560; }
-  #gameOverScreen { background: rgba(0, 0, 0, 0.9); z-index: 300; }
-  #gameOverScreen h1 { color: #e94560; font-size: 64px; margin-bottom: 30px; }
-  #gameOverScreen p { font-size: 24px; margin-bottom: 30px; }
-  .crisis-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(220, 38, 38, 0.3); z-index: 220; display: flex; align-items: center; justify-content: center; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%, 100% { background: rgba(220, 38, 38, 0.3); } 50% { background: rgba(220, 38, 38, 0.5); } }
-  .crisis-box { background: #1a1a2e; padding: 30px; border-radius: 15px; border: 3px solid #e94560; text-align: center; max-width: 400px; }
-  .crisis-box h2 { color: #e94560; font-size: 32px; margin-bottom: 15px; }
-  .crisis-box p { margin-bottom: 20px; font-size: 16px; }
-  .crisis-box button { margin: 5px; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; }
-  .crisis-box .fight-btn { background: #4ade80; color: #1a1a2e; border: 2px solid #4ade80; font-weight: bold; }
-  .crisis-box .surrender-btn { background: #e94560; color: white; border: 2px solid #e94560; }
-  .bonus-indicator { position: absolute; top: 10px; right: 10px; background: rgba(74, 222, 128, 0.2); padding: 5px 10px; border-radius: 5px; font-size: 12px; color: #4ade80; z-index: 100; }
+body{background:#1a1a2e;color:#fff;font-family:Arial;margin:0;overflow:hidden}
+h1{font-size:42px;margin-bottom:20px;color:#e94560;text-transform:uppercase}
+h2{font-size:24px;margin-bottom:15px;color:#0f3460}
+h3{font-size:18px;margin-bottom:10px;color:#4ade80}
+.menu-btn{background:#16213e;color:#fff;border:2px solid #0f3460;padding:12px 20px;font-size:16px;margin:8px;width:260px;cursor:pointer;border-radius:8px;transition:.3s}
+.menu-btn:hover{background:#0f3460;transform:scale(1.05)}
+.channel-btn{background:#e94560;border-color:#e94560}
+.start-btn{background:#4ade80;border-color:#4ade80;color:#1a1a2e;font-weight:bold;font-size:18px}
+.back-btn{background:#e94560;border-color:#e94560;margin-top:15px}
+.screen{display:none;width:100%;height:100vh}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.player-item{padding:8px;margin:5px 0;background:rgba(255,255,255,.1);border-radius:6px;text-align:left;width:200px}
+.player-item.me{background:rgba(74,222,128,.2);border:1px solid #4ade80}
+.game-screen{position:relative;background:linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%)}
+.game-header{position:absolute;top:10px;left:10px;background:rgba(22,33,62,.95);padding:10px 15px;border-radius:8px;border:2px solid #e94560;z-index:100;max-width:300px}
+.game-header h3{margin:0 0 5px 0;font-size:18px;color:#e94560}
+.game-header p{margin:2px 0;font-size:12px}
+.players-in-game{position:absolute;top:10px;right:10px;background:rgba(22,33,62,.95);padding:10px;border-radius:8px;border:2px solid #fbbf24;z-index:100;min-width:150px;max-height:200px;overflow-y:auto}
+.players-in-game h4{margin:0 0 5px 0;color:#fbbf24;font-size:14px}
+.map-container{width:100%;height:100vh;display:flex;align-items:center;justify-content:center}
+svg{width:95%;height:90%}
+.country-path{fill:#533483;stroke:#0f3460;stroke-width:1;cursor:pointer;transition:.3s}
+.country-path:hover{fill:#7b2cbf;stroke:#e94560;stroke-width:2}
+.country-path.player{fill:#e94560;stroke:#fff;stroke-width:2}
+.country-path.friend{fill:#fbbf24;stroke:#fff;stroke-width:2;cursor:crosshair}
+.country-path.ally{fill:#4ade80;stroke:#fff;stroke-width:2}
+.country-path.hostile{fill:#dc2626;stroke:#fff;stroke-width:2;cursor:crosshair}
+#newsBanner{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fbbf24;color:#1a1a2e;padding:8px 15px;border-radius:8px;font-weight:bold;font-size:14px;display:none;z-index:150}
+#votingGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:60vh;overflow-y:auto;padding:10px;background:rgba(22,33,62,.9);border-radius:10px;border:2px solid #0f3460}
+.vote-btn{background:#16213e;color:#fff;border:1px solid #0f3460;padding:8px;font-size:12px;cursor:pointer;border-radius:4px;transition:.2s}
+.vote-btn:hover{background:#4ade80;color:#1a1a2e}
+.vote-btn.taken{background:#e94560;cursor:not-allowed;opacity:.5}
+.vote-btn.selected{background:#4ade80;color:#1a1a2e;border:2px solid #fff}
+textarea{width:100%;max-width:400px;height:120px;padding:10px;font-size:14px;background:#16213e;border:2px solid #0f3460;color:#fff;border-radius:8px;resize:none;margin-bottom:10px}
+input[type="password"],input[type="text"]{width:100%;max-width:250px;padding:10px;font-size:16px;background:#16213e;border:2px solid #0f3460;color:#fff;border-radius:6px;text-align:center;margin-bottom:10px}
+.save-indicator{position:absolute;bottom:10px;left:10px;background:rgba(74,222,128,.2);padding:5px 10px;border-radius:5px;font-size:12px;color:#4ade80}
+.action-menu{position:absolute;background:rgba(22,33,62,.98);padding:15px;border-radius:10px;border:2px solid #0f3460;z-index:200;display:none;min-width:200px}
+.action-menu button{display:block;width:100%;margin:5px 0;padding:10px;background:#16213e;color:#fff;border:1px solid #0f3460;border-radius:5px;cursor:pointer}
+.action-menu button:hover{background:#0f3460}
+.action-menu button.attack{background:#e94560}
+.action-menu button.ally{background:#4ade80;color:#1a1a2e}
+.panel-btn{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(22,33,62,.95);padding:10px;border-radius:10px;border:2px solid #0f3460;z-index:100;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.panel-btn button{padding:10px 20px;background:#16213e;color:#fff;border:2px solid #0f3460;border-radius:8px;cursor:pointer;font-size:14px}
+.panel-btn button:hover{background:#0f3460}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:250;display:none;align-items:center;justify-content:center}
+.modal.active{display:flex}
+.modal-content{background:#1a1a2e;padding:30px;border-radius:15px;border:2px solid #0f3460;max-width:500px;max-height:80vh;overflow-y:auto}
+.modal-content h2{margin-top:0}
+.modal-content button{margin:5px;padding:10px 20px;background:#16213e;color:#fff;border:2px solid #0f3460;border-radius:8px;cursor:pointer}
+.modal-content button:hover{background:#0f3460}
+.relations-list{max-height:300px;overflow-y:auto;margin:10px 0}
+.relation-item{padding:8px;margin:5px 0;background:rgba(255,255,255,.05);border-radius:6px;display:flex;justify-content:space-between;align-items:center}
+.relation-bar{width:100px;height:8px;background:#333;border-radius:4px;overflow:hidden}
+.relation-fill{height:100%;transition:width .3s}
+.relation-fill.good{background:#4ade80}
+.relation-fill.neutral{background:#fbbf24}
+.relation-fill.bad{background:#e94560}
+#gameOverScreen{background:rgba(0,0,0,.9);z-index:300}
+#gameOverScreen h1{color:#e94560;font-size:64px;margin-bottom:30px}
+#gameOverScreen p{font-size:24px;margin-bottom:30px}
+.crisis-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(220,38,38,.3);z-index:220;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{background:rgba(220,38,38,.3)}50%{background:rgba(220,38,38,.5)}}
+.crisis-box{background:#1a1a2e;padding:30px;border-radius:15px;border:3px solid #e94560;text-align:center;max-width:400px}
+.crisis-box h2{color:#e94560;font-size:32px;margin-bottom:15px}
+.crisis-box p{margin-bottom:20px;font-size:16px}
+.crisis-box button{margin:5px;padding:15px 30px;font-size:18px;border-radius:8px;cursor:pointer}
+.crisis-box .fight-btn{background:#4ade80;color:#1a1a2e;border:2px solid #4ade80;font-weight:bold}
+.crisis-box .surrender-btn{background:#e94560;color:#fff;border:2px solid #e94560}
+.bonus-indicator{position:absolute;top:10px;right:10px;background:rgba(74,222,128,.2);padding:5px 10px;border-radius:5px;font-size:12px;color:#4ade80;z-index:100}
 </style>
 </head>
 <body>
-  <div id="newsBanner">📢 Новость!</div>
-  <div id="mainMenu" class="screen active">
-    <h1>ВОЙНА И МИР</h1>
-    <button class="menu-btn" onclick="checkSavedGame()">🎮 Одиночная игра</button>
-    <button class="menu-btn" onclick="showScreen('multiplayerScreen')">🌐 Играть по коду</button>
-    <button class="menu-btn" onclick="showScreen('authorLoginScreen')">🔐 Вход автора</button>
-    <a href="https://max.ru/join/C3qPMbHKqsjr1BIp1aaf9jAx75848QIkxe3nynVFZ10" target="_blank" class="menu-btn channel-btn" style="text-decoration: none; display: inline-block; text-align: center;">📺 Мой канал</a>
-  </div>
-  <div id="authorLoginScreen" class="screen">
-    <h2>🔐 Секретный вход</h2>
-    <input type="password" id="authorPass" placeholder="Пароль">
-    <button class="menu-btn" onclick="checkPassword()">Войти</button>
-    <button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
-  </div>
-  <div id="editorScreen" class="screen">
-    <h2>📝 Редактор</h2>
-    <textarea id="updateText" placeholder="Новость..."></textarea>
-    <button class="menu-btn start-btn" onclick="saveUpdate()">💾 Опубликовать</button>
-    <h3 style="margin-top: 20px;">🎁 Бонусы для всех игроков</h3>
-    <button class="menu-btn" onclick="setBonus('income', 2)" style="width: 100%;">💰 2x Заработок</button>
-    <button class="menu-btn" onclick="setBonus('income', 5)" style="width: 100%;">💰 5x Заработок</button>
-    <button class="menu-btn" onclick="setBonus('resources', 10)" style="width: 100%;">💎 10x Ресурсы</button>
-    <button class="menu-btn" onclick="setBonus('army', 2)" style="width: 100%;">⚔️ 2x Армия</button>
-    <button class="menu-btn back-btn" onclick="clearBonuses()" style="width: 100%;">❌ Сбросить бонусы</button>
-    <button class="menu-btn back-btn" onclick="showScreen('mainMenu')" style="width: 100%;">← Выйти</button>
-  </div>
-  <div id="multiplayerScreen" class="screen">
-    <h2>🌐 Мультиплеер</h2>
-    <input type="text" id="roomCode" placeholder="Код комнаты" style="text-transform: uppercase;">
-    <button class="menu-btn" onclick="joinRoom()">🚪 Войти</button>
-    <button class="menu-btn start-btn" onclick="createRoom()">✨ Создать</button>
-    <button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
-  </div>
-  <div id="roomScreen" class="screen">
-    <h2>Комната: <span id="displayRoomCode" style="color: #e94560;"></span></h2>
-    <div style="background: rgba(22, 33, 62, 0.95); padding: 20px; border-radius: 12px; border: 2px solid #0f3460; text-align: center;">
-      <h3>👥 Игроки:</h3>
-      <div id="playersList" style="margin-bottom: 15px;"></div>
-      <button class="menu-btn start-btn" onclick="startVoting()" style="width: 100%;">🗳️ НАЧАТЬ ГОЛОСОВАНИЕ</button>
-    </div>
-    <button class="menu-btn back-btn" onclick="leaveRoom()">🚪 Покинуть</button>
-  </div>
-  <div id="votingScreen" class="screen">
-    <h2>🗳️ Выберите свою страну</h2>
-    <p id="votingStatus" style="color: #aaa; margin-bottom: 10px;">Ожидаем выбора игроков...</p>
-    <div id="votingGrid"></div>
-  </div>
-  <div id="gameScreen" class="screen game-screen">
-    <div class="game-header">
-      <h3 id="playerCountry">Страна</h3>
-      <p>💰 Деньги: <span id="statMoney">1000</span></p>
-      <p>👥 Жители: <span id="statPopulation">100</span></p>
-      <p>😊 Настроение: <span id="statMood">50</span>%</p>
-      <p>⚔️ Армия: <span id="statArmy">10</span></p>
-      <p>🏗️ Инфра: <span id="statInfrastructure">1</span></p>
-      <p>💎 Ресурсы: <span id="statResources">120</span></p>
-    </div>
-    <div id="bonusIndicator" class="bonus-indicator" style="display: none;"></div>
-    <div class="players-in-game">
-      <h4>👥 Игроки/Боты:</h4>
-      <div id="playersInGame"></div>
-    </div>
-    <div class="panel-btn">
-      <button onclick="openModal('lawsModal')">⚖️ Законы</button>
-      <button onclick="openModal('armyModal')">⚔️ Армия</button>
-      <button onclick="openModal('infraModal')">🏗️ Инфра</button>
-      <button onclick="openModal('relationsModal')">🌍 Отношения</button>
-      <button onclick="openModal('allianceModal')">🤝 Альянс</button>
-    </div>
-    <button class="menu-btn back-btn" style="position: absolute; bottom: 10px; right: 10px; padding: 8px 15px; font-size: 14px;" onclick="leaveGame()">← Выйти</button>
-    <div class="save-indicator">💾 Автосохранение</div>
-    <div class="map-container">
-      <svg id="mapSvg" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid meet">
-        <rect width="2000" height="1000" fill="#16213e"/>
-      </svg>
-    </div>
-    <div id="actionMenu" class="action-menu"></div>
-  </div>
-  <div id="countrySelect" class="screen">
-    <h2>🎮 Выберите страну</h2>
-    <div id="singlePlayerGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-height: 60vh; overflow-y: auto; padding: 20px;"></div>
-    <button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
-  </div>
-  <div id="lawsModal" class="modal">
-    <div class="modal-content">
-      <h2>⚖️ Законы</h2>
-      <button onclick="adoptLaw('Налоги', 50, -10)">💰 Налоги (+50 рес, -10 настр)</button>
-      <button onclick="adoptLaw('Мобилизация', 30, -5)">⚔️ Мобилизация (+30 арм, -5 настр)</button>
-      <button onclick="adoptLaw('Пропаганда', 0, 15)">📢 Пропаганда (+15 настр)</button>
-      <button onclick="adoptLaw('Реформы', 0, 20)">🔧 Реформы (+20 настр, -100 ден)</button>
-      <button onclick="closeModal('lawsModal')" style="background: #e94560;">Закрыть</button>
-    </div>
-  </div>
-  <div id="armyModal" class="modal">
-    <div class="modal-content">
-      <h2>⚔️ Армия</h2>
-      <button onclick="buyArmy(10, 100)">Купить 10 (100 рес)</button>
-      <button onclick="buyArmy(50, 500)">Купить 50 (500 рес)</button>
-      <button onclick="buyArmy(100, 1000)">Купить 100 (1000 рес)</button>
-      <button onclick="closeModal('armyModal')" style="background: #e94560;">Закрыть</button>
-    </div>
-  </div>
-  <div id="infraModal" class="modal">
-    <div class="modal-content">
-      <h2>🏗️ Инфраструктура</h2>
-      <p>Стоимость: <span id="infraCost">200</span> ресурсов</p>
-      <button onclick="upgradeInfrastructure()">Улучшить</button>
-      <button onclick="closeModal('infraModal')" style="background: #e94560;">Закрыть</button>
-    </div>
-  </div>
-  <div id="relationsModal" class="modal">
-    <div class="modal-content">
-      <h2>🌍 Отношения</h2>
-      <div id="relationsList" class="relations-list"></div>
-      <button onclick="closeModal('relationsModal')" style="background: #e94560;">Закрыть</button>
-    </div>
-  </div>
-  <div id="allianceModal" class="modal">
-    <div class="modal-content">
-      <h2>🤝 Альянс</h2>
-      <button onclick="createAlliance()">Создать альянс (500 ден)</button>
-      <button onclick="buyResources(100, 200)">Купить 100 ресурсов (200 ден)</button>
-      <button onclick="closeModal('allianceModal')" style="background: #e94560;">Закрыть</button>
-    </div>
-  </div>
-  <div id="gameOverScreen" class="screen">
-    <h1>💀 ВЫ ПРОИГРАЛИ</h1>
-    <p id="gameOverMessage">Ваша страна была захвачена!</p>
-    <button class="menu-btn start-btn" onclick="restartGame()" style="width: 300px; font-size: 24px;">🔄 Начать снова</button>
-    <button class="menu-btn back-btn" onclick="showScreen('mainMenu')" style="width: 300px;">← В главное меню</button>
-  </div>
+<div id="newsBanner">📢 Новость!</div>
+<div id="mainMenu" class="screen active">
+<h1>ВОЙНА И МИР</h1>
+<button class="menu-btn" onclick="checkSavedGame()">🎮 Одиночная игра</button>
+<button class="menu-btn" onclick="showScreen('multiplayerScreen')">🌐 Играть по коду</button>
+<button class="menu-btn" onclick="showScreen('authorLoginScreen')">🔐 Вход автора</button>
+<a href="https://max.ru/join/C3qPMbHKqsjr1BIp1aaf9jAx75848QIkxe3nynVFZ10" target="_blank" class="menu-btn channel-btn" style="text-decoration:none;display:inline-block;text-align:center">📺 Мой канал</a>
+</div>
+<div id="authorLoginScreen" class="screen">
+<h2>🔐 Секретный вход</h2>
+<input type="password" id="authorPass" placeholder="Пароль">
+<button class="menu-btn" onclick="checkPassword()">Войти</button>
+<button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
+</div>
+<div id="editorScreen" class="screen">
+<h2>📝 Редактор</h2>
+<textarea id="updateText" placeholder="Новость..."></textarea>
+<button class="menu-btn start-btn" onclick="saveUpdate()">💾 Опубликовать</button>
+<h3 style="margin-top:20px">🎁 Бонусы для всех игроков</h3>
+<button class="menu-btn" onclick="setBonus('income',2)" style="width:100%">💰 2x Заработок</button>
+<button class="menu-btn" onclick="setBonus('income',5)" style="width:100%">💰 5x Заработок</button>
+<button class="menu-btn" onclick="setBonus('resources',10)" style="width:100%">💎 10x Ресурсы</button>
+<button class="menu-btn" onclick="setBonus('army',2)" style="width:100%">⚔️ 2x Армия</button>
+<button class="menu-btn back-btn" onclick="clearBonuses()" style="width:100%">❌ Сбросить бонусы</button>
+<button class="menu-btn back-btn" onclick="showScreen('mainMenu')" style="width:100%">← Выйти</button>
+</div>
+<div id="multiplayerScreen" class="screen">
+<h2>🌐 Мультиплеер</h2>
+<input type="text" id="roomCode" placeholder="Код комнаты" style="text-transform:uppercase">
+<button class="menu-btn" onclick="joinRoom()">🚪 Войти</button>
+<button class="menu-btn start-btn" onclick="createRoom()">✨ Создать</button>
+<button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
+</div>
+<div id="roomScreen" class="screen">
+<h2>Комната: <span id="displayRoomCode" style="color:#e94560"></span></h2>
+<div style="background:rgba(22,33,62,.95);padding:20px;border-radius:12px;border:2px solid #0f3460;text-align:center">
+<h3>👥 Игроки:</h3>
+<div id="playersList" style="margin-bottom:15px"></div>
+<button class="menu-btn start-btn" onclick="startVoting()" style="width:100%">🗳️ НАЧАТЬ ГОЛОСОВАНИЕ</button>
+</div>
+<button class="menu-btn back-btn" onclick="leaveRoom()">🚪 Покинуть</button>
+</div>
+<div id="votingScreen" class="screen">
+<h2>🗳️ Выберите свою страну</h2>
+<p id="votingStatus" style="color:#aaa;margin-bottom:10px">Ожидаем выбора игроков...</p>
+<div id="votingGrid"></div>
+</div>
+<div id="gameScreen" class="screen game-screen">
+<div class="game-header">
+<h3 id="playerCountry">Страна</h3>
+<p>💰 Деньги: <span id="statMoney">1000</span></p>
+<p>👥 Жители: <span id="statPopulation">100</span></p>
+<p>😊 Настроение: <span id="statMood">50</span>%</p>
+<p>⚔️ Армия: <span id="statArmy">10</span></p>
+<p>🏗️ Инфра: <span id="statInfrastructure">1</span></p>
+<p>💎 Ресурсы: <span id="statResources">120</span></p>
+</div>
+<div id="bonusIndicator" class="bonus-indicator" style="display:none"></div>
+<div class="players-in-game">
+<h4>👥 Игроки/Боты:</h4>
+<div id="playersInGame"></div>
+</div>
+<div class="panel-btn">
+<button onclick="openModal('lawsModal')">⚖️ Законы</button>
+<button onclick="openModal('armyModal')">⚔️ Армия</button>
+<button onclick="openModal('infraModal')">🏗️ Инфра</button>
+<button onclick="openModal('relationsModal')">🌍 Отношения</button>
+<button onclick="openModal('allianceModal')">🤝 Альянс</button>
+</div>
+<button class="menu-btn back-btn" style="position:absolute;bottom:10px;right:10px;padding:8px 15px;font-size:14px" onclick="leaveGame()">← Выйти</button>
+<div class="save-indicator">💾 Автосохранение</div>
+<div class="map-container">
+<svg id="mapSvg" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid meet">
+<rect width="2000" height="1000" fill="#16213e"/>
+</svg>
+</div>
+<div id="actionMenu" class="action-menu"></div>
+</div>
+<div id="countrySelect" class="screen">
+<h2>🎮 Выберите страну</h2>
+<div id="singlePlayerGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:60vh;overflow-y:auto;padding:20px"></div>
+<button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
+</div>
+<div id="lawsModal" class="modal">
+<div class="modal-content">
+<h2>⚖️ Законы</h2>
+<button onclick="adoptLaw('Налоги',50,-10)">💰 Налоги (+50 рес, -10 настр)</button>
+<button onclick="adoptLaw('Мобилизация',30,-5)">⚔️ Мобилизация (+30 арм, -5 настр)</button>
+<button onclick="adoptLaw('Пропаганда',0,15)">📢 Пропаганда (+15 настр)</button>
+<button onclick="adoptLaw('Реформы',0,20)">🔧 Реформы (+20 настр, -100 ден)</button>
+<button onclick="closeModal('lawsModal')" style="background:#e94560">Закрыть</button>
+</div>
+</div>
+<div id="armyModal" class="modal">
+<div class="modal-content">
+<h2>⚔️ Армия</h2>
+<button onclick="buyArmy(10,100)">Купить 10 (100 рес)</button>
+<button onclick="buyArmy(50,500)">Купить 50 (500 рес)</button>
+<button onclick="buyArmy(100,1000)">Купить 100 (1000 рес)</button>
+<button onclick="closeModal('armyModal')" style="background:#e94560">Закрыть</button>
+</div>
+</div>
+<div id="infraModal" class="modal">
+<div class="modal-content">
+<h2>🏗️ Инфраструктура</h2>
+<p>Стоимость: <span id="infraCost">200</span> ресурсов</p>
+<button onclick="upgradeInfrastructure()">Улучшить</button>
+<button onclick="closeModal('infraModal')" style="background:#e94560">Закрыть</button>
+</div>
+</div>
+<div id="relationsModal" class="modal">
+<div class="modal-content">
+<h2>🌍 Отношения</h2>
+<div id="relationsList" class="relations-list"></div>
+<button onclick="closeModal('relationsModal')" style="background:#e94560">Закрыть</button>
+</div>
+</div>
+<div id="allianceModal" class="modal">
+<div class="modal-content">
+<h2>🤝 Альянс</h2>
+<button onclick="createAlliance()">Создать альянс (500 ден)</button>
+<button onclick="buyResources(100,200)">Купить 100 ресурсов (200 ден)</button>
+<button onclick="closeModal('allianceModal')" style="background:#e94560">Закрыть</button>
+</div>
+</div>
+<div id="gameOverScreen" class="screen">
+<h1>💀 ВЫ ПРОИГРАЛИ</h1>
+<p id="gameOverMessage">Ваша страна была захвачена!</p>
+<button class="menu-btn start-btn" onclick="restartGame()" style="width:300px;font-size:24px">🔄 Начать снова</button>
+<button class="menu-btn back-btn" onclick="showScreen('mainMenu')" style="width:300px">← В главное меню</button>
+</div>
