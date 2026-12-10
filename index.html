@@ -31,37 +31,29 @@
   .country-path.friend { fill: #fbbf24; stroke: #fff; stroke-width: 2; cursor: crosshair; }
   .country-path.ally { fill: #4ade80; stroke: #fff; stroke-width: 2; }
   .country-path.hostile { fill: #dc2626; stroke: #fff; stroke-width: 2; cursor: crosshair; }
-  
   #newsBanner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #fbbf24; color: #1a1a2e; padding: 8px 15px; border-radius: 8px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: none; z-index: 150; }
-  
   #votingGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 60vh; overflow-y: auto; padding: 10px; background: rgba(22, 33, 62, 0.9); border-radius: 10px; border: 2px solid #0f3460; }
   .vote-btn { background: #16213e; color: white; border: 1px solid #0f3460; padding: 8px; font-size: 12px; cursor: pointer; border-radius: 4px; transition: 0.2s; }
   .vote-btn:hover { background: #4ade80; color: #1a1a2e; }
   .vote-btn.taken { background: #e94560; cursor: not-allowed; opacity: 0.5; }
   .vote-btn.selected { background: #4ade80; color: #1a1a2e; border: 2px solid #fff; }
-  
   textarea { width: 100%; max-width: 400px; height: 120px; padding: 10px; font-size: 14px; background: #16213e; border: 2px solid #0f3460; color: white; border-radius: 8px; resize: none; margin-bottom: 10px; }
   input[type="password"], input[type="text"] { width: 100%; max-width: 250px; padding: 10px; font-size: 16px; background: #16213e; border: 2px solid #0f3460; color: white; border-radius: 6px; text-align: center; margin-bottom: 10px; }
-  
   .save-indicator { position: absolute; bottom: 10px; left: 10px; background: rgba(74, 222, 128, 0.2); padding: 5px 10px; border-radius: 5px; font-size: 12px; color: #4ade80; }
-  
   .action-menu { position: absolute; background: rgba(22, 33, 62, 0.98); padding: 15px; border-radius: 10px; border: 2px solid #0f3460; z-index: 200; display: none; min-width: 200px; }
   .action-menu button { display: block; width: 100%; margin: 5px 0; padding: 10px; background: #16213e; color: white; border: 1px solid #0f3460; border-radius: 5px; cursor: pointer; }
   .action-menu button:hover { background: #0f3460; }
   .action-menu button.attack { background: #e94560; }
   .action-menu button.ally { background: #4ade80; color: #1a1a2e; }
-  
   .panel-btn { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(22, 33, 62, 0.95); padding: 10px; border-radius: 10px; border: 2px solid #0f3460; z-index: 100; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   .panel-btn button { padding: 10px 20px; background: #16213e; color: white; border: 2px solid #0f3460; border-radius: 8px; cursor: pointer; font-size: 14px; }
   .panel-btn button:hover { background: #0f3460; }
-  
   .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 250; display: none; align-items: center; justify-content: center; }
   .modal.active { display: flex; }
   .modal-content { background: #1a1a2e; padding: 30px; border-radius: 15px; border: 2px solid #0f3460; max-width: 500px; max-height: 80vh; overflow-y: auto; }
   .modal-content h2 { margin-top: 0; }
   .modal-content button { margin: 5px; padding: 10px 20px; background: #16213e; color: white; border: 2px solid #0f3460; border-radius: 8px; cursor: pointer; }
   .modal-content button:hover { background: #0f3460; }
-  
   .relations-list { max-height: 300px; overflow-y: auto; margin: 10px 0; }
   .relation-item { padding: 8px; margin: 5px 0; background: rgba(255,255,255,0.05); border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
   .relation-bar { width: 100px; height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
@@ -69,12 +61,9 @@
   .relation-fill.good { background: #4ade80; }
   .relation-fill.neutral { background: #fbbf24; }
   .relation-fill.bad { background: #e94560; }
-  
   #gameOverScreen { background: rgba(0, 0, 0, 0.9); z-index: 300; }
   #gameOverScreen h1 { color: #e94560; font-size: 64px; margin-bottom: 30px; }
   #gameOverScreen p { font-size: 24px; margin-bottom: 30px; }
-  
-  /* Стили для событий (мятеж/митинг/переворот) */
   .crisis-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(220, 38, 38, 0.3); z-index: 220; display: flex; align-items: center; justify-content: center; animation: pulse 2s infinite; }
   @keyframes pulse { 0%, 100% { background: rgba(220, 38, 38, 0.3); } 50% { background: rgba(220, 38, 38, 0.5); } }
   .crisis-box { background: #1a1a2e; padding: 30px; border-radius: 15px; border: 3px solid #e94560; text-align: center; max-width: 400px; }
@@ -83,15 +72,11 @@
   .crisis-box button { margin: 5px; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; }
   .crisis-box .fight-btn { background: #4ade80; color: #1a1a2e; border: 2px solid #4ade80; font-weight: bold; }
   .crisis-box .surrender-btn { background: #e94560; color: white; border: 2px solid #e94560; }
-  
   .bonus-indicator { position: absolute; top: 10px; right: 10px; background: rgba(74, 222, 128, 0.2); padding: 5px 10px; border-radius: 5px; font-size: 12px; color: #4ade80; z-index: 100; }
 </style>
 </head>
 <body>
-
   <div id="newsBanner">📢 Новость!</div>
-
-  <!-- Главное меню -->
   <div id="mainMenu" class="screen active">
     <h1>ВОЙНА И МИР</h1>
     <button class="menu-btn" onclick="checkSavedGame()">🎮 Одиночная игра</button>
@@ -99,32 +84,24 @@
     <button class="menu-btn" onclick="showScreen('authorLoginScreen')">🔐 Вход автора</button>
     <a href="https://max.ru/join/C3qPMbHKqsjr1BIp1aaf9jAx75848QIkxe3nynVFZ10" target="_blank" class="menu-btn channel-btn" style="text-decoration: none; display: inline-block; text-align: center;">📺 Мой канал</a>
   </div>
-
-  <!-- Автор -->
   <div id="authorLoginScreen" class="screen">
     <h2>🔐 Секретный вход</h2>
     <input type="password" id="authorPass" placeholder="Пароль">
     <button class="menu-btn" onclick="checkPassword()">Войти</button>
     <button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
   </div>
-
   <div id="editorScreen" class="screen">
     <h2>📝 Редактор</h2>
     <textarea id="updateText" placeholder="Новость..."></textarea>
     <button class="menu-btn start-btn" onclick="saveUpdate()">💾 Опубликовать</button>
-    
     <h3 style="margin-top: 20px;">🎁 Бонусы для всех игроков</h3>
-    <p style="color: #aaa; font-size: 12px;">Действуют во всех режимах (одиночная и мультиплеер)</p>
     <button class="menu-btn" onclick="setBonus('income', 2)" style="width: 100%;">💰 2x Заработок</button>
     <button class="menu-btn" onclick="setBonus('income', 5)" style="width: 100%;">💰 5x Заработок</button>
     <button class="menu-btn" onclick="setBonus('resources', 10)" style="width: 100%;">💎 10x Ресурсы</button>
-    <button class="menu-btn" onclick="setBonus('resources', 5)" style="width: 100%;">💎 5x Ресурсы</button>
-    <button class="menu-btn" onclick="setBonus('army', 2)" style="width: 100%;">⚔️ 2x Армия при покупке</button>
-    <button class="menu-btn back-btn" onclick="clearBonuses()" style="width: 100%;">❌ Сбросить все бонусы</button>
+    <button class="menu-btn" onclick="setBonus('army', 2)" style="width: 100%;">⚔️ 2x Армия</button>
+    <button class="menu-btn back-btn" onclick="clearBonuses()" style="width: 100%;">❌ Сбросить бонусы</button>
     <button class="menu-btn back-btn" onclick="showScreen('mainMenu')" style="width: 100%;">← Выйти</button>
   </div>
-
-  <!-- Мультиплеер -->
   <div id="multiplayerScreen" class="screen">
     <h2>🌐 Мультиплеер</h2>
     <input type="text" id="roomCode" placeholder="Код комнаты" style="text-transform: uppercase;">
@@ -132,8 +109,6 @@
     <button class="menu-btn start-btn" onclick="createRoom()">✨ Создать</button>
     <button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
   </div>
-
-  <!-- Комната -->
   <div id="roomScreen" class="screen">
     <h2>Комната: <span id="displayRoomCode" style="color: #e94560;"></span></h2>
     <div style="background: rgba(22, 33, 62, 0.95); padding: 20px; border-radius: 12px; border: 2px solid #0f3460; text-align: center;">
@@ -143,15 +118,11 @@
     </div>
     <button class="menu-btn back-btn" onclick="leaveRoom()">🚪 Покинуть</button>
   </div>
-
-  <!-- Голосование -->
   <div id="votingScreen" class="screen">
     <h2>🗳️ Выберите свою страну</h2>
     <p id="votingStatus" style="color: #aaa; margin-bottom: 10px;">Ожидаем выбора игроков...</p>
     <div id="votingGrid"></div>
   </div>
-
-  <!-- Игра -->
   <div id="gameScreen" class="screen game-screen">
     <div class="game-header">
       <h3 id="playerCountry">Страна</h3>
@@ -183,1021 +154,56 @@
     </div>
     <div id="actionMenu" class="action-menu"></div>
   </div>
-
-  <!-- Модальные окна -->
+  <div id="countrySelect" class="screen">
+    <h2>🎮 Выберите страну</h2>
+    <div id="singlePlayerGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-height: 60vh; overflow-y: auto; padding: 20px;"></div>
+    <button class="menu-btn back-btn" onclick="showScreen('mainMenu')">← Назад</button>
+  </div>
   <div id="lawsModal" class="modal">
     <div class="modal-content">
       <h2>⚖️ Законы</h2>
-      <button onclick="adoptLaw('Налоги', 50, -10)">💰 Повысить налоги (+50 ресурсов, -10 настроение)</button>
-      <button onclick="adoptLaw('Мобилизация', 30, -5)">⚔️ Мобилизация (+30 армия, -5 настроение)</button>
-      <button onclick="adoptLaw('Пропаганда', 0, 15)">📢 Пропаганда (+15 настроение)</button>
-      <button onclick="adoptLaw('Реформы', 0, 20)">🔧 Реформы (+20 настроение, -100 денег)</button>
+      <button onclick="adoptLaw('Налоги', 50, -10)">💰 Налоги (+50 рес, -10 настр)</button>
+      <button onclick="adoptLaw('Мобилизация', 30, -5)">⚔️ Мобилизация (+30 арм, -5 настр)</button>
+      <button onclick="adoptLaw('Пропаганда', 0, 15)">📢 Пропаганда (+15 настр)</button>
+      <button onclick="adoptLaw('Реформы', 0, 20)">🔧 Реформы (+20 настр, -100 ден)</button>
       <button onclick="closeModal('lawsModal')" style="background: #e94560;">Закрыть</button>
     </div>
   </div>
-
   <div id="armyModal" class="modal">
     <div class="modal-content">
       <h2>⚔️ Армия</h2>
-      <p>Купить единицы армии за ресурсы</p>
-      <button onclick="buyArmy(10, 100)">Купить 10 (100 ресурсов)</button>
-      <button onclick="buyArmy(50, 500)">Купить 50 (500 ресурсов)</button>
-      <button onclick="buyArmy(100, 1000)">Купить 100 (1000 ресурсов)</button>
+      <button onclick="buyArmy(10, 100)">Купить 10 (100 рес)</button>
+      <button onclick="buyArmy(50, 500)">Купить 50 (500 рес)</button>
+      <button onclick="buyArmy(100, 1000)">Купить 100 (1000 рес)</button>
       <button onclick="closeModal('armyModal')" style="background: #e94560;">Закрыть</button>
     </div>
   </div>
-
   <div id="infraModal" class="modal">
     <div class="modal-content">
       <h2>🏗️ Инфраструктура</h2>
-      <p>Улучшить инфраструктуру (+20 настроение, +10% доход)</p>
       <p>Стоимость: <span id="infraCost">200</span> ресурсов</p>
       <button onclick="upgradeInfrastructure()">Улучшить</button>
       <button onclick="closeModal('infraModal')" style="background: #e94560;">Закрыть</button>
     </div>
   </div>
-
   <div id="relationsModal" class="modal">
     <div class="modal-content">
-      <h2>🌍 Дипломатические отношения</h2>
-      <p style="color: #aaa; font-size: 12px;">Боты атакуют только когда отношения со всеми ≤ 10%</p>
+      <h2>🌍 Отношения</h2>
       <div id="relationsList" class="relations-list"></div>
       <button onclick="closeModal('relationsModal')" style="background: #e94560;">Закрыть</button>
     </div>
   </div>
-
   <div id="allianceModal" class="modal">
     <div class="modal-content">
       <h2>🤝 Альянс</h2>
-      <p>Создать альянс за 500 денег</p>
-      <button onclick="createAlliance()">Создать альянс</button>
-      <p>Купить 100 ресурсов за 200 денег</p>
-      <button onclick="buyResources(100, 200)">Купить ресурсы</button>
+      <button onclick="createAlliance()">Создать альянс (500 ден)</button>
+      <button onclick="buyResources(100, 200)">Купить 100 ресурсов (200 ден)</button>
       <button onclick="closeModal('allianceModal')" style="background: #e94560;">Закрыть</button>
     </div>
   </div>
-
-  <!-- Экран проигрыша -->
   <div id="gameOverScreen" class="screen">
     <h1>💀 ВЫ ПРОИГРАЛИ</h1>
     <p id="gameOverMessage">Ваша страна была захвачена!</p>
     <button class="menu-btn start-btn" onclick="restartGame()" style="width: 300px; font-size: 24px;">🔄 Начать снова</button>
     <button class="menu-btn back-btn" onclick="showScreen('mainMenu')" style="width: 300px;">← В главное меню</button>
   </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, arrayUnion, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyC19fRwUg1kjBVq4jkEIGMcEDTwXz3KWtQ",
-      authDomain: "war-and-peace-game-92da8.firebaseapp.com",
-      projectId: "war-and-peace-game-92da8",
-      storageBucket: "war-and-peace-game-92da8.firebasestorage.app",
-      messagingSenderId: "1027144314039",
-      appId: "1:1027144314039:web:798fa377e658446e443132",
-      measurementId: "G-JK0PH0FCZ2"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const allCountries = [
-      "Россия", "США", "Китай", "Германия", "Бразилия", "Франция", "Великобритания", "Италия", "Канада", "Австралия",
-      "Индия", "Япония", "Мексика", "Испания", "Южная Корея", "Индонезия", "Турция", "Саудовская Аравия", "Нидерланды", "Швейцария",
-      "Аргентина", "Швеция", "Польша", "Бельгия", "Норвегия", "Австрия", "ОАЭ", "Нигерия", "Израиль", "ЮАР",
-      "Дания", "Сингапур", "Малайзия", "Ирландия", "Филиппины", "Пакистан", "Египет", "Вьетнам", "Чили", "Финляндия"
-    ];
-
-    const countryCoordinates = {
-      "Россия": { x: 1200, y: 150, w: 400, h: 200 },
-      "США": { x: 200, y: 250, w: 250, h: 150 },
-      "Китай": { x: 1400, y: 300, w: 200, h: 180 },
-      "Германия": { x: 900, y: 220, w: 80, h: 80 },
-      "Бразилия": { x: 500, y: 600, w: 180, h: 200 },
-      "Франция": { x: 850, y: 250, w: 70, h: 90 },
-      "Великобритания": { x: 820, y: 180, w: 60, h: 70 },
-      "Италия": { x: 920, y: 280, w: 60, h: 100 },
-      "Канада": { x: 200, y: 100, w: 300, h: 150 },
-      "Австралия": { x: 1600, y: 650, w: 200, h: 150 },
-      "Индия": { x: 1300, y: 350, w: 150, h: 180 },
-      "Япония": { x: 1700, y: 280, w: 80, h: 100 },
-      "Мексика": { x: 250, y: 400, w: 150, h: 120 },
-      "Испания": { x: 800, y: 300, w: 70, h: 80 },
-      "Южная Корея": { x: 1600, y: 320, w: 60, h: 70 },
-      "Индонезия": { x: 1500, y: 500, w: 200, h: 100 },
-      "Турция": { x: 1050, y: 300, w: 100, h: 80 },
-      "Саудовская Аравия": { x: 1100, y: 380, w: 120, h: 100 },
-      "Нидерланды": { x: 870, y: 200, w: 50, h: 60 },
-      "Швейцария": { x: 900, y: 260, w: 50, h: 50 },
-      "Аргентина": { x: 500, y: 750, w: 100, h: 150 },
-      "Швеция": { x: 920, y: 150, w: 70, h: 100 },
-      "Польша": { x: 950, y: 220, w: 70, h: 70 },
-      "Бельгия": { x: 860, y: 230, w: 50, h: 50 },
-      "Норвегия": { x: 900, y: 120, w: 80, h: 100 },
-      "Австрия": { x: 920, y: 270, w: 60, h: 50 },
-      "ОАЭ": { x: 1150, y: 400, w: 60, h: 60 },
-      "Нигерия": { x: 900, y: 450, w: 100, h: 100 },
-      "Израиль": { x: 1080, y: 340, w: 50, h: 60 },
-      "ЮАР": { x: 1050, y: 750, w: 100, h: 100 },
-      "Дания": { x: 900, y: 180, w: 50, h: 50 },
-      "Сингапур": { x: 1550, y: 520, w: 40, h: 40 },
-      "Малайзия": { x: 1500, y: 480, w: 80, h: 60 },
-      "Ирландия": { x: 780, y: 200, w: 50, h: 70 },
-      "Филиппины": { x: 1650, y: 420, w: 80, h: 100 },
-      "Пакистан": { x: 1250, y: 320, w: 100, h: 100 },
-      "Египет": { x: 1050, y: 380, w: 100, h: 80 },
-      "Вьетнам": { x: 1550, y: 380, w: 80, h: 120 },
-      "Чили": { x: 450, y: 700, w: 60, h: 150 },
-      "Финляндия": { x: 950, y: 130, w: 70, h: 90 }
-    };
-
-    let currentRoomCode = null;
-    let myPlayerName = "Игрок " + Math.floor(Math.random() * 9000 + 1000);
-    let myCountry = null;
-    let myResources = 120;
-    let myMoney = 1000;
-    let myPopulation = 100;
-    let myMood = 50;
-    let myArmy = 10;
-    let myInfrastructure = 1;
-    let unsubscribeRoom = null;
-    let gameTimer = null;
-    let botTimer = null;
-    let crisisTimer = null;
-    let alliances = [];
-    let myAlliance = null;
-    let botCountries = {};
-    let gameStarted = false;
-    let gameMode = null;
-    let playerRelations = {};
-    let globalBonuses = { income: 1, resources: 1, army: 1 }; // Бонусы от автора
-    let currentCrisis = null; // Текущее событие (мятеж/митинг/переворот)
-
-    function saveGame() {
-      const saveData = {
-        country: myCountry,
-        resources: myResources,
-        money: myMoney,
-        population: myPopulation,
-        mood: myMood,
-        army: myArmy,
-        infrastructure: myInfrastructure,
-        alliances: alliances,
-        myAlliance: myAlliance,
-        playerRelations: playerRelations,
-        timestamp: new Date().toISOString()
-      };
-      localStorage.setItem('warAndPeaceSave', JSON.stringify(saveData));
-    }
-
-    function loadSavedGame() {
-      const saved = localStorage.getItem('warAndPeaceSave');
-      if (saved) return JSON.parse(saved);
-      return null;
-    }
-
-    window.checkSavedGame = function() {
-      const saved = loadSavedGame();
-      if (saved && saved.country) {
-        if (confirm(`Сохранение: ${saved.country}\nРесурсы: ${saved.resources}\nДеньги: ${saved.money}\n\nЗагрузить?`)) {
-          myCountry = saved.country;
-          myResources = saved.resources;
-          myMoney = saved.money;
-          myPopulation = saved.population || 100;
-          myMood = saved.mood || 50;
-          myArmy = saved.army || 10;
-          myInfrastructure = saved.infrastructure || 1;
-          alliances = saved.alliances || [];
-          myAlliance = saved.myAlliance || null;
-          playerRelations = saved.playerRelations || {};
-          gameMode = 'single';
-          startSinglePlayerGame();
-        } else {
-          startNewGame();
-        }
-      } else {
-        startNewGame();
-      }
-    };
-
-    function startNewGame() {
-      const randomCountry = allCountries[Math.floor(Math.random() * allCountries.length)];
-      selectCountry(randomCountry);
-    }
-
-    function generateWorldMap() {
-      const svg = document.getElementById('mapSvg');
-      svg.querySelectorAll('.country-path').forEach(p => p.remove());
-      
-      allCountries.forEach(country => {
-        const coords = countryCoordinates[country];
-        if (!coords) return;
-        
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        path.setAttribute("x", coords.x);
-        path.setAttribute("y", coords.y);
-        path.setAttribute("width", coords.w);
-        path.setAttribute("height", coords.h);
-        path.setAttribute("rx", 10);
-        path.setAttribute("class", "country-path");
-        path.setAttribute("data-country", country);
-        svg.appendChild(path);
-      });
-    }
-    generateWorldMap();
-
-    function startBots() {
-      if (botTimer) clearInterval(botTimer);
-      
-      const availableCountries = allCountries.filter(c => c !== myCountry);
-      botCountries = {};
-      playerRelations = {};
-      
-      availableCountries.forEach(country => {
-        botCountries[country] = {
-          name: `Бот ${country}`,
-          resources: 100 + Math.floor(Math.random() * 100),
-          money: 500 + Math.floor(Math.random() * 500),
-          army: 5 + Math.floor(Math.random() * 20),
-          mood: 40 + Math.floor(Math.random() * 30),
-          alliances: [],
-          relations: {}
-        };
-        
-        allCountries.forEach(other => {
-          if (other !== country) {
-            botCountries[country].relations[other] = 50;
-          }
-        });
-        
-        playerRelations[country] = 50;
-      });
-      
-      botTimer = setInterval(() => {
-        botAction();
-      }, 10000);
-    }
-
-    function botAction() {
-      Object.keys(botCountries).forEach(botCountry => {
-        const bot = botCountries[botCountry];
-        const otherCountries = Object.keys(bot.relations).filter(c => botCountries[c] || c === myCountry);
-        
-        if (otherCountries.length === 0) return;
-        
-        const allRelationsBad = otherCountries.every(c => bot.relations[c] <= 10);
-        
-        if (allRelationsBad) {
-          const target = otherCountries[Math.floor(Math.random() * otherCountries.length)];
-          
-          if (target === myCountry) {
-            if (bot.army > myArmy * 0.7) {
-              showGameOver(`Бот ${botCountry} объявил вам войну и захватил страну! (Отношения упали до 0%)`);
-            } else {
-              myArmy += 5;
-              myMood -= 5;
-              updateStats();
-            }
-          } else if (botCountries[target]) {
-            const targetBot = botCountries[target];
-            if (bot.army > targetBot.army) {
-              bot.resources += targetBot.resources;
-              bot.army += Math.floor(targetBot.army / 2);
-              delete botCountries[target];
-              
-              const path = document.querySelector(`[data-country="${target}"]`);
-              if (path) {
-                path.classList.remove('friend', 'ally', 'hostile');
-                path.classList.add('player');
-              }
-            }
-          }
-        } else {
-          const action = Math.random();
-          
-          if (action < 0.4) {
-            const randomTarget = otherCountries[Math.floor(Math.random() * otherCountries.length)];
-            bot.relations[randomTarget] = Math.min(100, bot.relations[randomTarget] + 5);
-            
-            if (randomTarget === myCountry) {
-              playerRelations[botCountry] = Math.min(100, (playerRelations[botCountry] || 50) + 5);
-            }
-          } else if (action < 0.7) {
-            bot.resources -= 10;
-            bot.mood += 5;
-          } else {
-            if (bot.resources >= 50) {
-              bot.resources -= 50;
-              bot.army += 5;
-            }
-          }
-        }
-      });
-    }
-
-    function stopBots() {
-      if (botTimer) {
-        clearInterval(botTimer);
-        botTimer = null;
-      }
-      botCountries = {};
-      playerRelations = {};
-    }
-
-    // 🚨 СИСТЕМА ВНУТРЕННИХ СОБЫТИЙ (Мятеж/Митинг/Переворот)
-    function startCrisisTimer() {
-      if (crisisTimer) clearInterval(crisisTimer);
-      crisisTimer = setInterval(() => {
-        checkMoodCrisis();
-      }, 15000); // Проверка каждые 15 секунд
-    }
-
-    function stopCrisisTimer() {
-      if (crisisTimer) {
-        clearInterval(crisisTimer);
-        crisisTimer = null;
-      }
-    }
-
-    function checkMoodCrisis() {
-      if (currentCrisis) return; // Уже идёт событие
-      
-      if (myMood >= 25 && myMood < 40) {
-        triggerCrisis('МЯТЕЖ', 'Настроение жителей упало! Начался мятеж!', 0.6);
-      } else if (myMood >= 10 && myMood < 25) {
-        triggerCrisis('МИТИНГ', 'Народ вышел на митинг! Ситуация критическая!', 0.4);
-      } else if (myMood < 10 && myMood >= 0) {
-        triggerCrisis('ГОС ПЕРЕВОРОТ', 'В стране государственный переворот! Это конец!', 0.2);
-      }
-    }
-
-    function triggerCrisis(type, message, winChance) {
-      currentCrisis = { type, winChance };
-      
-      const overlay = document.createElement('div');
-      overlay.className = 'crisis-overlay';
-      overlay.id = 'crisisOverlay';
-      overlay.innerHTML = `
-        <div class="crisis-box">
-          <h2>⚠️ ${type}!</h2>
-          <p>${message}</p>
-          <p style="color: #fbbf24;">Шанс отбить: ${Math.floor(winChance * 100)}%</p>
-          <button class="fight-btn" onclick="fightCrisis()">⚔️ Отбить (${Math.floor(winChance * 100)}% шанс)</button>
-          <button class="surrender-btn" onclick="surrenderCrisis()">😔 Сдаться</button>
-        </div>
-      `;
-      document.body.appendChild(overlay);
-    }
-
-    window.fightCrisis = function() {
-      if (!currentCrisis) return;
-      
-      const won = Math.random() < currentCrisis.winChance;
-      const overlay = document.getElementById('crisisOverlay');
-      if (overlay) overlay.remove();
-      
-      if (won) {
-        // Успех, но с последствиями
-        myInfrastructure = 1; // Обнуление
-        myPopulation = Math.max(10, Math.floor(myPopulation * 0.5)); // -50% жителей
-        myResources = Math.max(20, Math.floor(myResources * 0.5)); // -50% ресурсов
-        myArmy = Math.max(5, Math.floor(myArmy * 0.5)); // -50% армии
-        myMood = 30; // Настроение немного восстанавливается
-        
-        updateStats();
-        saveGame();
-        alert(`✅ Вы отбили ${currentCrisis.type}! Но страна понесла тяжёлые потери:\n- Инфраструктура обнулена\n- Жители, ресурсы и армия сократились вдвое`);
-      } else {
-        // Провал - проигрыш
-        showGameOver(`Вы не смогли отбить ${currentCrisis.type}! Страна пала.`);
-      }
-      
-      currentCrisis = null;
-    };
-
-    window.surrenderCrisis = function() {
-      const overlay = document.getElementById('crisisOverlay');
-      if (overlay) overlay.remove();
-      currentCrisis = null;
-      showGameOver(`Вы сдались во время ${currentCrisis?.type || 'кризиса'}. Страна потеряна.`);
-    };
-
-    function showGameOver(message) {
-      stopGameTimers();
-      document.getElementById('gameOverMessage').textContent = message;
-      showScreen('gameOverScreen');
-    }
-
-    window.restartGame = function() {
-      if (gameMode === 'single') {
-        myResources = 120;
-        myMoney = 1000;
-        myPopulation = 100;
-        myMood = 50;
-        myArmy = 10;
-        myInfrastructure = 1;
-        alliances = [];
-        myAlliance = null;
-        botCountries = {};
-        playerRelations = {};
-        currentCrisis = null;
-        updateStats();
-        saveGame();
-        startSinglePlayerGame();
-      } else if (gameMode === 'multiplayer') {
-        showScreen('mainMenu');
-      }
-    };
-
-    function startGameTimers() {
-      if (gameTimer) clearInterval(gameTimer);
-      gameTimer = setInterval(() => {
-        // Доход от жителей с учётом бонуса
-        const income = Math.floor(myPopulation * (1 + myInfrastructure * 0.1)) * globalBonuses.income;
-        myMoney += income;
-        
-        if (myMood > 60) {
-          myPopulation += Math.floor(myMood / 20);
-        } else if (myMood < 30) {
-          myPopulation -= Math.floor((60 - myMood) / 20);
-          if (myPopulation < 10) myPopulation = 10;
-        }
-        
-        if (myMood < 50) myMood += 1;
-        if (myMood > 50) myMood -= 1;
-        
-        updateStats();
-        saveGame();
-      }, 30000);
-      
-      startCrisisTimer();
-    }
-
-    function stopGameTimers() {
-      if (gameTimer) {
-        clearInterval(gameTimer);
-        gameTimer = null;
-      }
-      stopCrisisTimer();
-      stopBots();
-    }
-
-    function updateStats() {
-      document.getElementById('statMoney').textContent = myMoney;
-      document.getElementById('statPopulation').textContent = myPopulation;
-      document.getElementById('statMood').textContent = myMood;
-      document.getElementById('statArmy').textContent = myArmy;
-      document.getElementById('statInfrastructure').textContent = myInfrastructure;
-      document.getElementById('statResources').textContent = myResources;
-      document.getElementById('infraCost').textContent = 200 * myInfrastructure;
-      
-      // Показываем бонусы
-      const bonusInd = document.getElementById('bonusIndicator');
-      const bonuses = [];
-      if (globalBonuses.income > 1) bonuses.push(`💰 ${globalBonuses.income}x доход`);
-      if (globalBonuses.resources > 1) bonuses.push(`💎 ${globalBonuses.resources}x ресурсы`);
-      if (globalBonuses.army > 1) bonuses.push(`⚔️ ${globalBonuses.army}x армия`);
-      
-      if (bonuses.length > 0) {
-        bonusInd.textContent = '🎁 ' + bonuses.join(' | ');
-        bonusInd.style.display = 'block';
-      } else {
-        bonusInd.style.display = 'none';
-      }
-    }
-
-    function startSinglePlayerGame() {
-      showScreen('gameScreen');
-      highlightMyCountry(myCountry);
-      startGameTimers();
-      startBots();
-      updateStats();
-      updatePlayersList();
-    }
-
-    function updatePlayersList() {
-      const list = document.getElementById('playersInGame');
-      let html = `<div style="padding: 5px; margin: 3px 0; background: rgba(233, 69, 96, 0.2); border-radius: 4px; font-size: 12px;">👑 Вы - ${myCountry}</div>`;
-      
-      Object.entries(botCountries).forEach(([country, bot]) => {
-        const isAlly = alliances.includes(country);
-        const relation = playerRelations[country] || 50;
-        let color = 'rgba(251, 191, 36, 0.2)';
-        let icon = '🤖';
-        
-        if (isAlly) {
-          color = 'rgba(74, 222, 128, 0.2)';
-          icon = '🤝';
-        } else if (relation <= 10) {
-          color = 'rgba(220, 38, 38, 0.2)';
-          icon = '⚠️';
-        } else if (relation >= 70) {
-          color = 'rgba(74, 222, 128, 0.1)';
-          icon = '😊';
-        }
-        
-        html += `<div style="padding: 5px; margin: 3px 0; background: ${color}; border-radius: 4px; font-size: 12px;">
-          ${icon} ${country} (${relation}%)
-        </div>`;
-      });
-      
-      list.innerHTML = html;
-    }
-
-    function updateRelationsList() {
-      const list = document.getElementById('relationsList');
-      let html = '';
-      
-      Object.entries(playerRelations).forEach(([country, relation]) => {
-        if (!botCountries[country]) return;
-        
-        let barClass = 'neutral';
-        if (relation >= 70) barClass = 'good';
-        else if (relation <= 10) barClass = 'bad';
-        
-        html += `
-          <div class="relation-item">
-            <span>${country}</span>
-            <div class="relation-bar">
-              <div class="relation-fill ${barClass}" style="width: ${relation}%"></div>
-            </div>
-            <span>${relation}%</span>
-          </div>
-        `;
-      });
-      
-      list.innerHTML = html || '<p style="color: #aaa;">Нет активных отношений</p>';
-    }
-
-    async function loadUpdate() {
-      try {
-        const docSnap = await getDoc(doc(db, "settings", "general"));
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          if (data.news) {
-            document.getElementById('newsBanner').textContent = '📢 ' + data.news;
-            document.getElementById('newsBanner').style.display = 'block';
-            document.getElementById('updateText').value = data.news;
-          }
-          // Загружаем бонусы
-          if (data.bonuses) {
-            globalBonuses = data.bonuses;
-          }
-        }
-      } catch (e) { console.log(e); }
-    }
-    loadUpdate();
-
-    window.checkPassword = function() {
-      if (document.getElementById('authorPass').value === '1234') showScreen('editorScreen');
-      else alert('❌ Неверный пароль!');
-    };
-
-    window.saveUpdate = async function() {
-      const text = document.getElementById('updateText').value;
-      try {
-        await setDoc(doc(db, "settings", "general"), { news: text, bonuses: globalBonuses });
-        alert('✅ Опубликовано!');
-        showScreen('mainMenu');
-      } catch (e) { alert('Ошибка: ' + e.message); }
-    };
-
-    // 🎁 БОНУСЫ ОТ АВТОРА
-    window.setBonus = async function(type, value) {
-      globalBonuses[type] = value;
-      try {
-        await setDoc(doc(db, "settings", "general"), { bonuses: globalBonuses }, { merge: true });
-        alert(`✅ Бонус установлен: ${type} x${value} для всех игроков!`);
-        updateStats();
-      } catch (e) { alert('Ошибка: ' + e.message); }
-    };
-
-    window.clearBonuses = async function() {
-      globalBonuses = { income: 1, resources: 1, army: 1 };
-      try {
-        await setDoc(doc(db, "settings", "general"), { bonuses: globalBonuses }, { merge: true });
-        alert('✅ Все бонусы сброшены!');
-        updateStats();
-      } catch (e) { alert('Ошибка: ' + e.message); }
-    };
-
-    window.openModal = function(id) { 
-      if (id === 'relationsModal') updateRelationsList();
-      document.getElementById(id).classList.add('active'); 
-    };
-    window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
-
-    window.adoptLaw = function(lawName, resourceBonus, moodChange) {
-      if (lawName === 'Реформы' && myMoney < 100) {
-        alert("⚠️ Нужно 100 денег!");
-        return;
-      }
-      myResources += resourceBonus * globalBonuses.resources;
-      myMood += moodChange;
-      if (myMood < 0) myMood = 0;
-      if (myMood > 100) myMood = 100;
-      if (lawName === 'Реформы') myMoney -= 100;
-      updateStats();
-      saveGame();
-      alert(`✅ ${lawName} принят!`);
-      closeModal('lawsModal');
-    };
-
-    window.buyArmy = function(amount, cost) {
-      if (myResources < cost) {
-        alert("⚠️ Недостаточно ресурсов!");
-        return;
-      }
-      myResources -= cost;
-      myArmy += amount * globalBonuses.army;
-      updateStats();
-      saveGame();
-      alert(`✅ Куплено ${amount * globalBonuses.army} единиц армии!`);
-      closeModal('armyModal');
-    };
-
-    window.upgradeInfrastructure = function() {
-      const cost = 200 * myInfrastructure;
-      if (myResources < cost) {
-        alert("⚠️ Недостаточно ресурсов!");
-        return;
-      }
-      myResources -= cost;
-      myInfrastructure++;
-      myMood += 20;
-      if (myMood > 100) myMood = 100;
-      updateStats();
-      saveGame();
-      alert(`✅ Инфраструктура улучшена до уровня ${myInfrastructure}!`);
-      closeModal('infraModal');
-    };
-
-    window.createAlliance = function() {
-      if (myMoney < 500) {
-        alert("⚠️ Нужно 500 денег!");
-        return;
-      }
-      myMoney -= 500;
-      myAlliance = `Альянс ${myCountry}`;
-      updateStats();
-      saveGame();
-      alert(`✅ Альянс "${myAlliance}" создан!`);
-      closeModal('allianceModal');
-    };
-
-    window.buyResources = function(amount, cost) {
-      if (myMoney < cost) {
-        alert("⚠️ Недостаточно денег!");
-        return;
-      }
-      myMoney -= cost;
-      myResources += amount * globalBonuses.resources;
-      updateStats();
-      saveGame();
-      alert(`✅ Куплено ${amount * globalBonuses.resources} ресурсов!`);
-      closeModal('allianceModal');
-    };
-
-    window.createRoom = async function() {
-      const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-      currentRoomCode = code;
-      gameStarted = false;
-      try {
-        await setDoc(doc(db, "rooms", code), { host: myPlayerName, players: [myPlayerName], status: "waiting", choices: {} });
-        enterRoomScreen(code);
-      } catch (error) { alert("❌ Ошибка: " + error.message); }
-    };
-
-    window.joinRoom = async function() {
-      const code = document.getElementById('roomCode').value.trim().toUpperCase();
-      if (!code) { alert("⚠️ Введите код!"); return; }
-      currentRoomCode = code;
-      gameStarted = false;
-      try {
-        const docRef = doc(db, "rooms", code);
-        if ((await getDoc(docRef)).exists()) {
-          await updateDoc(docRef, { players: arrayUnion(myPlayerName) });
-          enterRoomScreen(code);
-        } else { alert("❌ Комната не найдена!"); }
-      } catch (error) { alert("❌ Ошибка: " + error.message); }
-    };
-
-    function enterRoomScreen(code) {
-      document.getElementById('displayRoomCode').textContent = code;
-      showScreen('roomScreen');
-      if (unsubscribeRoom) unsubscribeRoom();
-      
-      unsubscribeRoom = onSnapshot(doc(db, "rooms", code), (docSnap) => {
-        if (!docSnap.exists()) return;
-        const data = docSnap.data();
-        
-        document.getElementById('playersList').innerHTML = data.players.map(p => 
-          `<div class="player-item ${p === myPlayerName ? 'me' : ''}">${p === myPlayerName ? '👑 ' : '👤 '}${p}</div>`
-        ).join('');
-
-        if (data.status === "voting") {
-          showVotingScreen(data.players, data.choices || {});
-        } else if (data.status === "playing" && !gameStarted) {
-          gameStarted = true;
-          startGameFromFirebase(data.players, data.choices || {});
-        }
-      });
-    }
-
-    window.startVoting = async function() {
-      if (currentRoomCode) {
-        await updateDoc(doc(db, "rooms", currentRoomCode), { status: "voting", choices: {} });
-      }
-    };
-
-    function showVotingScreen(players, choices) {
-      showScreen('votingScreen');
-      const grid = document.getElementById('votingGrid');
-      grid.innerHTML = '';
-      
-      const takenCountries = Object.values(choices);
-      const allPicked = players.every(p => choices[p]);
-
-      if (allPicked) {
-        document.getElementById('votingStatus').textContent = "✅ Все выбрали! Игра начинается...";
-        setTimeout(async () => {
-          if (currentRoomCode) {
-            await updateDoc(doc(db, "rooms", currentRoomCode), { status: "playing" });
-          }
-        }, 1500);
-        return;
-      }
-
-      const myChoice = choices[myPlayerName];
-      document.getElementById('votingStatus').textContent = myChoice ? 
-        `Вы выбрали: ${myChoice}. Ожидаем других...` : 
-        "Выберите страну:";
-
-      allCountries.forEach(country => {
-        const btn = document.createElement('button');
-        btn.className = 'vote-btn';
-        btn.textContent = country;
-        
-        if (takenCountries.includes(country)) {
-          btn.classList.add('taken');
-          btn.disabled = true;
-          const picker = Object.keys(choices).find(p => choices[p] === country);
-          btn.textContent = `${country} (${picker})`;
-        } else if (myChoice === country) {
-          btn.classList.add('selected');
-          btn.textContent = `${country} ✓`;
-        } else {
-          btn.onclick = async () => {
-            const currentDoc = await getDoc(doc(db, "rooms", currentRoomCode));
-            const currentData = currentDoc.data();
-            const currentChoices = currentData.choices || {};
-            
-            if (Object.values(currentChoices).includes(country)) {
-              alert("⚠️ Эта страна уже занята!");
-              return;
-            }
-            
-            try {
-              await updateDoc(doc(db, "rooms", currentRoomCode), { 
-                [`choices.${myPlayerName}`]: country 
-              });
-            } catch(e) { alert("Ошибка выбора"); }
-          };
-        }
-        grid.appendChild(btn);
-      });
-    }
-
-    function startGameFromFirebase(players, choices) {
-      if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
-      showScreen('gameScreen');
-      
-      myCountry = choices[myPlayerName] || "Россия";
-      gameMode = 'multiplayer';
-      
-      highlightMyCountry(myCountry);
-      
-      document.getElementById('playersInGame').innerHTML = players.map(p => 
-        `<div style="padding: 5px; margin: 3px 0; background: rgba(251, 191, 36, 0.2); border-radius: 4px; font-size: 12px;">
-          ${p === myPlayerName ? '👑' : '👤'} ${p} - ${choices[p] || '???'}
-        </div>`
-      ).join('');
-      
-      highlightFriendsCountries(players, choices);
-      startGameTimers();
-      updateStats();
-    }
-
-    function highlightMyCountry(name) {
-      document.querySelectorAll('.country-path').forEach(p => {
-        p.classList.remove('player', 'friend', 'ally', 'hostile');
-        p.onclick = null;
-        if (p.getAttribute('data-country') === name) {
-          p.classList.add('player');
-        } else {
-          p.onclick = (e) => showActionMenu(e, p.getAttribute('data-country'));
-        }
-      });
-    }
-
-    function showActionMenu(event, countryName) {
-      const menu = document.getElementById('actionMenu');
-      const isBot = botCountries[countryName];
-      const isAlly = alliances.includes(countryName);
-      const relation = playerRelations[countryName] || 50;
-      
-      menu.innerHTML = `<h3 style="margin: 0 0 10px 0; color: #e94560;">${countryName}</h3>`;
-      menu.innerHTML += `<p style="color: #aaa; font-size: 12px; margin-bottom: 10px;">Отношения: ${relation}%</p>`;
-      
-      if (isAlly) {
-        menu.innerHTML += `<button class="ally" onclick="breakAlliance('${countryName}')">💔 Разорвать союз (-15 отношений)</button>`;
-      } else {
-        menu.innerHTML += `<button class="attack" onclick="declareWar('${countryName}')">⚔️ Объявить войну (-30 отношений, -5 со всем миром)</button>`;
-        menu.innerHTML += `<button class="ally" onclick="proposeAlliance('${countryName}')">🤝 Предложить союз (+20 отношений)</button>`;
-        menu.innerHTML += `<button onclick="improveRelations('${countryName}')">🕊️ Улучшить отношения (+10, -50 денег)</button>`;
-      }
-      
-      menu.style.display = 'block';
-      menu.style.left = event.pageX + 'px';
-      menu.style.top = event.pageY + 'px';
-      
-      setTimeout(() => {
-        document.addEventListener('click', closeActionMenu, { once: true });
-      }, 100);
-    }
-
-    function closeActionMenu() {
-      document.getElementById('actionMenu').style.display = 'none';
-    }
-
-    // ⚔️ ОБЪЯВЛЕНИЕ ВОЙНЫ С ПАДЕНИЕМ ОТНОШЕНИЙ СО ВСЕМ МИРОМ
-    window.declareWar = function(countryName) {
-      if (myArmy < 10) {
-        alert("⚠️ Нужно минимум 10 армии!");
-        return;
-      }
-      
-      const bot = botCountries[countryName];
-      if (bot) {
-        // Отношения с целью -30
-        playerRelations[countryName] = Math.max(0, (playerRelations[countryName] || 50) - 30);
-        bot.relations[myCountry] = Math.max(0, (bot.relations[myCountry] || 50) - 30);
-        
-        // ⚠️ Отношения со ВСЕМ миром падают на 5%
-        Object.keys(playerRelations).forEach(c => {
-          if (c !== countryName) {
-            playerRelations[c] = Math.max(0, (playerRelations[c] || 50) - 5);
-          }
-        });
-        
-        // И у ботов тоже
-        Object.keys(botCountries).forEach(c => {
-          if (c !== countryName && botCountries[c].relations) {
-            botCountries[c].relations[myCountry] = Math.max(0, (botCountries[c].relations[myCountry] || 50) - 5);
-          }
-        });
-        
-        if (myArmy > bot.army) {
-          alert(`⚔️ ПОБЕДА! Вы захватили ${countryName}!\n⚠️ Отношения со всем миром упали на 5%!`);
-          myResources += 50 * globalBonuses.resources;
-          myMoney += 200;
-          delete botCountries[countryName];
-          alliances = alliances.filter(c => c !== countryName);
-          
-          const path = document.querySelector(`[data-country="${countryName}"]`);
-          if (path) {
-            path.classList.remove('friend', 'ally', 'hostile');
-            path.classList.add('player');
-          }
-          
-          updateStats();
-          updatePlayersList();
-          saveGame();
-        } else {
-          alert(`💥 ПОРАЖЕНИЕ! ${countryName} отбила атаку.\n⚠️ Отношения со всем миром всё равно упали на 5%!`);
-          myArmy -= 5;
-          myMood -= 10;
-          updateStats();
-          saveGame();
-        }
-      }
-      closeActionMenu();
-    };
-
-    window.proposeAlliance = function(countryName) {
-      const bot = botCountries[countryName];
-      const relation = playerRelations[countryName] || 50;
-      
-      if (bot) {
-        if (relation >= 40 && Math.random() > 0.3) {
-          alliances.push(countryName);
-          bot.alliances.push(myCountry);
-          playerRelations[countryName] = Math.min(100, relation + 20);
-          bot.relations[myCountry] = Math.min(100, (bot.relations[myCountry] || 50) + 20);
-          myMood += 5;
-          updateStats();
-          updatePlayersList();
-          saveGame();
-          alert(`🤝 ${countryName} согласился на союз!`);
-          
-          const path = document.querySelector(`[data-country="${countryName}"]`);
-          if (path) {
-            path.classList.add('ally');
-          }
-        } else {
-          alert(`❌ ${countryName} отказался от союза. (Нужны отношения >= 40%)`);
-          playerRelations[countryName] = Math.max(0, relation - 5);
-        }
-      }
-      closeActionMenu();
-    };
-
-    window.improveRelations = function(countryName) {
-      if (myMoney < 50) {
-        alert("⚠️ Нужно 50 денег!");
-        return;
-      }
-      
-      const bot = botCountries[countryName];
-      if (bot) {
-        myMoney -= 50;
-        playerRelations[countryName] = Math.min(100, (playerRelations[countryName] || 50) + 10);
-        bot.relations[myCountry] = Math.min(100, (bot.relations[myCountry] || 50) + 10);
-        updateStats();
-        updatePlayersList();
-        saveGame();
-        alert(`🕊️ Отношения с ${countryName} улучшены!`);
-      }
-      closeActionMenu();
-    };
-
-    window.breakAlliance = function(countryName) {
-      alliances = alliances.filter(c => c !== countryName);
-      playerRelations[countryName] = Math.max(0, (playerRelations[countryName] || 50) - 15);
-      myMood -= 5;
-      updateStats();
-      updatePlayersList();
-      saveGame();
-      alert(`💔 Союз с ${countryName} разорван!`);
-      
-      const path = document.querySelector(`[data-country="${countryName}"]`);
-      if (path) {
-        path.classList.remove('ally');
-        const relation = playerRelations[countryName] || 50;
-        if (relation <= 10) {
-          path.classList.add('hostile');
-        } else {
-          path.classList.add('friend');
-        }
-      }
-      closeActionMenu();
-    };
-
-    function highlightFriendsCountries(players, choices) {
-      document.querySelectorAll('.country-path').forEach(path => {
-        const countryName = path.getAttribute('data-country');
-        const owner = Object.keys(choices).find(p => choices[p] === countryName);
-        
-        if (owner && owner !== myPlayerName) {
-          path.classList.add('friend');
-          path.onclick = (e) => showActionMenu(e, countryName);
-        }
-      });
-    }
-
-    window.leaveRoom = function() { 
-      if (unsubscribeRoom) unsubscribeRoom(); 
-      currentRoomCode = null; 
-      gameStarted = false;
-      stopGameTimers(); 
-      showScreen('mainMenu'); 
-    };
-    window.leaveGame = function() { 
-      stopGameTimers(); 
-      showScreen('mainMenu'); 
-    };
-    window.showScreen = function(id) { 
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); 
-      document.getElementById(id).classList.add('active'); 
-    };
-    
-    window.selectCountry = function(country) { 
-      myCountry = country; 
-      myResources = 120;
-      myMoney = 1000;
-      myPopulation = 100;
-      myMood = 50;
-      myArmy = 10;
-      myInfrastructure = 1;
-      alliances = [];
-      myAlliance = null;
-      playerRelations = {};
-      currentCrisis = null;
-      gameMode = 'single';
-      saveGame();
-      startSinglePlayerGame();
-    };
-  </script>
-</body>
-</html>
