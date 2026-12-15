@@ -44,8 +44,9 @@ svg{width:95%;height:85%;min-width:600px}
 textarea{width:100%;max-width:380px;height:100px;padding:8px;font-size:13px;background:#fff;border:2px solid #0f3460;color:#1a1a2e;border-radius:8px;resize:none;margin-bottom:8px}
 input[type="password"],input[type="text"],input[type="number"]{width:100%;max-width:230px;padding:9px;font-size:15px;background:#fff;border:2px solid #0f3460;color:#1a1a2e;border-radius:6px;text-align:center;margin-bottom:8px}
 .save-indicator{position:absolute;bottom:8px;left:8px;background:rgba(74,222,128,.3);padding:4px 8px;border-radius:5px;font-size:11px;color:#2d6a4f}
-.music-btn{position:absolute;bottom:30px;left:8px;background:rgba(255,255,255,.95);padding:6px 12px;border-radius:8px;border:2px solid #0f3460;z-index:100;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;transition:.3s}
-.music-btn.playing{background:rgba(74,222,128,.3);border-color:#4ade80}
+.music-btn{position:absolute;bottom:32px;left:8px;background:#fff;color:#1a1a2e;border:2px solid #0f3460;padding:8px 14px;border-radius:10px;z-index:101;font-size:13px;cursor:pointer;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:all .3s;display:flex;align-items:center;gap:6px}
+.music-btn:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.music-btn.playing{background:#4ade80;color:#1a1a2e;border-color:#2d6a4f}
 .action-menu{position:absolute;background:rgba(255,255,255,.98);padding:12px;border-radius:10px;border:2px solid #0f3460;z-index:200;display:none;min-width:180px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .action-menu button{display:block;width:100%;margin:4px 0;padding:8px;background:#fff;color:#1a1a2e;border:1px solid #0f3460;border-radius:5px;cursor:pointer;font-size:13px}
 .action-menu button:hover{background:#0f3460;color:#fff}
@@ -159,7 +160,7 @@ svg{min-width:400px;height:75%}
 .chat-input-row input{font-size:11px;padding:6px}
 .chat-input-row button{padding:6px 8px;font-size:11px}
 .chat-toggle{bottom:45px;right:4px;padding:5px 8px;font-size:10px}
-.music-btn{bottom:28px;left:4px;padding:5px 8px;font-size:10px}
+.music-btn{bottom:30px;left:4px;padding:6px 10px;font-size:11px}
 .mission-panel{bottom:45px;font-size:10px;padding:5px;max-width:95%}
 .mission-panel h4{font-size:11px}
 .mission-item{font-size:9px;padding:3px}
@@ -317,8 +318,9 @@ svg{min-width:400px;height:75%}
 <div id="eventContainer"></div>
 <div id="resultContainer"></div>
 <audio id="bgMusic" loop preload="auto">
-<source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_347111d658.mp3?filename=epic-cinematic-trailer-122964.mp3" type="audio/mpeg">
 <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
 </audio>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -443,7 +445,30 @@ window.leaveRoom=function(){if(unsubscribeRoom)unsubscribeRoom();if(unsubscribeN
 window.leaveGame=function(){stopGameTimers();if(unsubscribeNotif)unsubscribeNotif();chatMessages=[];showScreen('mainMenu')};
 window.showScreen=function(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')};
 window.selectCountry=function(c){myCountry=c;myResources=120;myMoney=1000;myPopulation=100;myMood=50;myInfantry=10;myArtillery=0;myAirForce=0;myNavy=0;myHouses=0;myFactories=0;myFarms=0;alliances=[];myAlliance=null;playerRelations={};completedMissions={};currentCrisis=null;tradeCount=0;gameMode='single';saveGame();startSinglePlayerGame()};
-window.toggleMusic=function(){const m=document.getElementById('bgMusic');const btn=document.getElementById('musicBtn');const status=document.getElementById('musicStatus');if(musicPlaying){m.pause();m.currentTime=0;musicPlaying=false;status.textContent='ВЫКЛ';btn.classList.remove('playing')}else{m.volume=0.5;m.play().then(()=>{musicPlaying=true;status.textContent='ВКЛ';btn.classList.add('playing')}).catch(e=>{alert('⚠️ Музыка не загрузилась. Проверьте интернет.');console.log('Music error:',e)})}};
+window.toggleMusic=function(){
+const m=document.getElementById('bgMusic');
+const btn=document.getElementById('musicBtn');
+const status=document.getElementById('musicStatus');
+if(musicPlaying){
+m.pause();
+m.currentTime=0;
+musicPlaying=false;
+status.textContent='ВЫКЛ';
+btn.classList.remove('playing');
+console.log('Музыка выключена');
+}else{
+m.volume=0.4;
+m.play().then(()=>{
+musicPlaying=true;
+status.textContent='ВКЛ';
+btn.classList.add('playing');
+console.log('Музыка играет');
+}).catch(e=>{
+console.log('Ошибка музыки:',e);
+alert('⚠️ Музыка не запустилась. Попробуйте ещё раз.');
+});
+}
+};
 document.getElementById('chatInput').addEventListener('keypress',function(e){if(e.key==='Enter')sendChatMessage()});
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.log(e))}</script>
