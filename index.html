@@ -227,6 +227,7 @@ const specialEvents=[{text:'🏆 Чемпионат мира! Участвова
 let deadCountries={};
 let currentRoomCode=null,myPlayerName="Игрок "+Math.floor(Math.random()*9000+1000),myCountry=null,myResources=120,myMoney=1000,myPopulation=100,myMood=50,myInfantry=10,myArtillery=0,myAirForce=0,myNavy=0,myMissiles=0,myHouses=0,myFactories=0,myFarms=0,unsubscribeRoom=null,unsubscribeNotif=null,gameTimer=null,botTimer=null,crisisTimer=null,eventTimer=null,chatTimer=null,alliances=[],myAlliance=null,botCountries={},gameStarted=false,gameMode=null,playerRelations={},globalBonuses={income:1,resources:1,army:1},currentCrisis=null,roomPlayers={},roomPlayerStats={},completedMissions={},musicPlaying=false,chatVisible=false,chatMessages=[],tradeCount=0,lastTradeTime=0,currentTradePartner=null,statsCollapsed=false,countriesCaptured=0,totalAlliances=0,warsWon=0,crisisSurvived=0,unlockedAchievements=[],unlockedTechs=[],customColor='#e94560',customFlag='⚔️',customName='';
 let myAllianceData=null,allianceChatMessages=[],pendingAllianceFlag='⚔️';
+const botColors={'Россия':'#c0392b','США':'#2980b9','Китай':'#c0392b','Германия':'#2c3e50','Бразилия':'#27ae60','Франция':'#2980b9','Великобритания':'#8e44ad','Италия':'#27ae60','Канада':'#c0392b','Австралия':'#2980b9','Индия':'#f39c12','Япония':'#e74c3c','Мексика':'#27ae60','Испания':'#c0392b','Южная Корея':'#2980b9','Индонезия':'#e74c3c','Турция':'#c0392b','Саудовская Аравия':'#27ae60','Нидерланды':'#e67e22','Швейцария':'#e74c3c','Аргентина':'#2980b9','Швеция':'#2980b9','Польша':'#c0392b','Бельгия':'#2c3e50','Норвегия':'#c0392b','Австрия':'#c0392b','ОАЭ':'#27ae60','Нигерия':'#27ae60','Израиль':'#2980b9','ЮАР':'#27ae60','Дания':'#c0392b','Сингапур':'#c0392b','Малайзия':'#c0392b','Ирландия':'#27ae60','Филиппины':'#2980b9','Пакистан':'#27ae60','Египет':'#c0392b','Вьетнам':'#c0392b','Чили':'#c0392b','Финляндия':'#2980b9','Иран':'#27ae60','Таиланд':'#2980b9','Греция':'#2980b9','Португалия':'#27ae60','Чехия':'#2980b9','Румыния':'#2980b9','Венгрия':'#27ae60','Украина':'#2980b9','Казахстан':'#2980b9','Колумбия':'#f39c12'};
 function saveGame(){localStorage.setItem('warAndPeaceSave',JSON.stringify({country:myCountry,resources:myResources,money:myMoney,population:myPopulation,mood:myMood,infantry:myInfantry,artillery:myArtillery,airforce:myAirForce,navy:myNavy,missiles:myMissiles,houses:myHouses,factories:myFactories,farms:myFarms,alliances:alliances,myAlliance:myAlliance,playerRelations:playerRelations,completedMissions:completedMissions,tradeCount:tradeCount,countriesCaptured:countriesCaptured,totalAlliances:totalAlliances,warsWon:warsWon,crisisSurvived:crisisSurvived,unlockedAchievements:unlockedAchievements,unlockedTechs:unlockedTechs,customColor:customColor,customFlag:customFlag,customName:customName,myAllianceData:myAllianceData,allianceChatMessages:allianceChatMessages,deadCountries:deadCountries,timestamp:new Date().toISOString()}))}
 function loadSavedGame(){const s=localStorage.getItem('warAndPeaceSave');return s?JSON.parse(s):null}
 window.checkSavedGame=function(){const s=loadSavedGame();if(s&&s.country){if(confirm(`Сохранение: ${s.country}\nРесурсы: ${s.resources}\nДеньги: ${s.money}\n\nЗагрузить?`)){myCountry=s.country;myResources=s.resources;myMoney=s.money;myPopulation=s.population||100;myMood=s.mood||50;myInfantry=s.infantry||10;myArtillery=s.artillery||0;myAirForce=s.airforce||0;myNavy=s.navy||0;myMissiles=s.missiles||0;myHouses=s.houses||0;myFactories=s.factories||0;myFarms=s.farms||0;alliances=s.alliances||[];myAlliance=s.myAlliance||null;playerRelations=s.playerRelations||{};completedMissions=s.completedMissions||{};tradeCount=s.tradeCount||0;countriesCaptured=s.countriesCaptured||0;totalAlliances=s.totalAlliances||0;warsWon=s.warsWon||0;crisisSurvived=s.crisisSurvived||0;unlockedAchievements=s.unlockedAchievements||[];unlockedTechs=s.unlockedTechs||[];customColor=s.customColor||'#e94560';customFlag=s.customFlag||'⚔️';customName=s.customName||'';myAllianceData=s.myAllianceData||null;allianceChatMessages=s.allianceChatMessages||[];deadCountries=s.deadCountries||{};alliances.forEach(c=>{playerRelations[c]=100});gameMode='single';startSinglePlayerGame()}else showScreen('countrySelect')}else showScreen('countrySelect')};
@@ -243,7 +244,7 @@ function showTradeNotification(n){const e=n.extra;const container=document.getEl
 window.respondAlliance=async function(notifTime,accept){const notifRef=doc(db,"rooms",currentRoomCode);const d=await getDoc(notifRef);const data=d.data();const notifs=data.notifications||[];const idx=notifs.findIndex(n=>String(n.time)===String(notifTime)&&n.to===myPlayerName);if(idx===-1)return;notifs[idx].status=accept?'accepted':'rejected';await updateDoc(notifRef,{notifications:notifs});document.getElementById('notificationContainer').innerHTML='';if(accept){alliances.push(notifs[idx].from);playerRelations[notifs[idx].from]=100;totalAlliances++;myMood+=5;updateStats();saveGame();restoreAlliesVisual();checkAchievements();alert(`🤝 Союз с ${notifs[idx].from}!`)}else{alert(`❌ Отклонили союз`)}};
 window.respondWar=async function(notifTime,fight){const notifRef=doc(db,"rooms",currentRoomCode);const d=await getDoc(notifRef);const data=d.data();const notifs=data.notifications||[];const idx=notifs.findIndex(n=>String(n.time)===String(notifTime)&&n.to===myPlayerName);if(idx===-1)return;const attackerName=notifs[idx].from;document.getElementById('notificationContainer').innerHTML='';if(!fight){notifs[idx].status='surrendered';await updateDoc(notifRef,{notifications:notifs});showGameOver(`Сдались ${attackerName}!`);return}const won=Math.random()>0.5;if(won){myInfantry=Math.max(0,myInfantry-5);myMood+=10;notifs[idx].status='defended';alert(`✅ Отбили! -5 пехоты`)}else{notifs[idx].status='defeated';await updateDoc(notifRef,{notifications:notifs});showGameOver(`${attackerName} захватил страну!`);return}updateStats();saveGame();await updateDoc(notifRef,{notifications:notifs})};
 window.respondTrade=async function(notifTime,accept){const notifRef=doc(db,"rooms",currentRoomCode);const d=await getDoc(notifRef);const data=d.data();const notifs=data.notifications||[];const idx=notifs.findIndex(n=>String(n.time)===String(notifTime)&&n.to===myPlayerName);if(idx===-1)return;const offer=notifs[idx].extra;document.getElementById('notificationContainer').innerHTML='';if(!accept){notifs[idx].status='rejected';await updateDoc(notifRef,{notifications:notifs});alert('❌ Отклонили сделку');addChatMessage('Система','bot',`❌ ${myPlayerName} отклонил сделку`);return}if(myResources<offer.getRes){notifs[idx].status='failed';await updateDoc(notifRef,{notifications:notifs});alert(`⚠️ Нет ${offer.getRes} ресурсов!`);return}if(myMoney<offer.getMoney){notifs[idx].status='failed';await updateDoc(notifRef,{notifications:notifs});alert(`⚠️ Нет ${offer.getMoney} денег!`);return}myResources-=offer.getRes;myMoney-=offer.getMoney;myResources+=offer.giveRes;myMoney+=offer.giveMoney;notifs[idx].status='accepted';await updateDoc(notifRef,{notifications:notifs});updateStats();saveGame();addChatMessage('Система','bot',`📦 ${myPlayerName} принял сделку`);alert(`✅ Сделка!\nОтдали: ${offer.getRes}💎+${offer.getMoney}💰\nПолучили: ${offer.giveRes}💎+${offer.giveMoney}💰`)};
-function startBots(){if(botTimer)clearInterval(botTimer);const av=allCountries.filter(c=>c!==myCountry);botCountries={};playerRelations={};av.forEach(c=>{botCountries[c]={name:`Бот ${c}`,resources:100+Math.floor(Math.random()*100),money:500+Math.floor(Math.random()*500),army:5+Math.floor(Math.random()*20),mood:40+Math.floor(Math.random()*30),alliances:[],relations:{},lastTrade:0};allCountries.forEach(o=>{if(o!==c)botCountries[c].relations[o]=50});playerRelations[c]=50});alliances.forEach(c=>{playerRelations[c]=100});botTimer=setInterval(botAction,10000);startChatBot()}
+function startBots(){if(botTimer)clearInterval(botTimer);const av=allCountries.filter(c=>c!==myCountry);botCountries={};playerRelations={};av.forEach(c=>{botCountries[c]={name:`Бот ${c}`,resources:100+Math.floor(Math.random()*100),money:500+Math.floor(Math.random()*500),army:5+Math.floor(Math.random()*20),mood:40+Math.floor(Math.random()*30),alliances:[],relations:{},lastTrade:0,factories:0,farms:0,houses:0,unlockedTechs:[],capturedCountries:[],originalCountry:c};allCountries.forEach(o=>{if(o!==c)botCountries[c].relations[o]=50});playerRelations[c]=50});alliances.forEach(c=>{playerRelations[c]=100});botTimer=setInterval(botAction,10000);startChatBot()}
 function botAction(){
 Object.keys(botCountries).forEach(bc=>{
 const bot=botCountries[bc];
@@ -265,6 +266,49 @@ const power=c===myCountry?getTotalArmy():(botCountries[c]?.army||50);
 return power>max.power?{country:c,power}:max;
 },{country:null,power:0});
 const a=Math.random();
+
+// Доход от зданий
+if(bot.factories>0)bot.money+=bot.factories*50;
+if(bot.farms>0)bot.resources+=bot.farms*10;
+
+// Прокачка: сначала здания, потом армия
+if(bot.money>=300&&bot.factories<5&&a<0.3){
+bot.money-=300;bot.factories++;
+botChatMessage(bc,`🏭 Построил завод! Теперь их ${bot.factories}`);
+return;
+}
+if(bot.resources>=200&&bot.farms<5&&a<0.3){
+bot.resources-=200;bot.farms++;
+botChatMessage(bc,`🌾 Построил ферму! Теперь их ${bot.farms}`);
+return;
+}
+if(bot.resources>=150&&bot.houses<5&&a<0.2){
+bot.resources-=150;bot.houses++;
+bot.mood=Math.min(100,bot.mood+5);
+return;
+}
+
+// Покупка армии
+if(bot.resources>=100&&a<0.4){
+bot.resources-=100;bot.army+=10;
+return;
+}
+
+// Исследование технологий
+if(bot.money>=500&&bot.unlockedTechs.length<3&&a<0.2){
+const availableTechs=technologies.filter(t=>!bot.unlockedTechs.includes(t.id));
+if(availableTechs.length>0){
+const tech=availableTechs[Math.floor(Math.random()*availableTechs.length)];
+if(bot.money>=tech.cost){
+bot.money-=tech.cost;
+bot.unlockedTechs.push(tech.id);
+botChatMessage(bc,`🔬 Исследовал ${tech.name}!`);
+return;
+}
+}
+}
+
+// Атака
 if(isWeak&&bot.resources<100){
 bot.resources+=20;
 bot.mood+=5;
@@ -285,11 +329,21 @@ updateStats();
 }else if(botCountries[t]){
 const tb=botCountries[t];
 bot.resources+=tb.resources;
+bot.money+=tb.money;
 bot.army+=Math.floor(tb.army/2);
-deadCountries[t]=bc;
-delete botCountries[t];
+bot.factories+=tb.factories||0;
+bot.farms+=tb.farms||0;
+bot.houses+=tb.houses||0;
+bot.capturedCountries.push(t);
+// Страна становится территорией захватчика
+deadCountries[t]={killer:bc,owner:bc};
 const p=document.querySelector(`[data-country="${t}"]`);
-if(p){p.classList.remove('friend','ally','hostile');p.classList.add('player')}
+if(p){
+p.classList.remove('friend','ally','hostile');
+p.classList.add('player');
+p.style.fill=botColors[bc]||'#e94560';
+}
+botChatMessage(bc,`⚔️ Захватил ${t}! Теперь это моя территория!`);
 updatePlayersList();
 }
 return;
@@ -300,11 +354,20 @@ const t=weakest.country;
 if(t&&t!==myCountry&&botCountries[t]){
 const tb=botCountries[t];
 bot.resources+=tb.resources;
+bot.money+=tb.money;
 bot.army+=Math.floor(tb.army/2);
-deadCountries[t]=bc;
-delete botCountries[t];
+bot.factories+=tb.factories||0;
+bot.farms+=tb.farms||0;
+bot.houses+=tb.houses||0;
+bot.capturedCountries.push(t);
+deadCountries[t]={killer:bc,owner:bc};
 const p=document.querySelector(`[data-country="${t}"]`);
-if(p){p.classList.remove('friend','ally','hostile');p.classList.add('player')}
+if(p){
+p.classList.remove('friend','ally','hostile');
+p.classList.add('player');
+p.style.fill=botColors[bc]||'#e94560';
+}
+botChatMessage(bc,`⚔️ Захватил ${t}! Расширяю империю!`);
 updatePlayersList();
 }
 return;
@@ -324,6 +387,13 @@ bot.resources-=10;
 bot.mood+=5;
 })
 }
+function botChatMessage(botName,text){
+if(gameMode!=='single')return;
+const msg={author:`Бот ${botName}`,type:'bot',text:text,time:Date.now()};
+chatMessages.push(msg);
+if(chatMessages.length>50)chatMessages.shift();
+renderChat();
+}
 function stopBots(){if(botTimer){clearInterval(botTimer);botTimer=null}botCountries={};playerRelations={};stopChatBot()}
 function startChatBot(){if(chatTimer)clearInterval(chatTimer);const interval=unlockedTechs.includes('comms')?15000:25000;chatTimer=setInterval(()=>{if(gameMode!=='single')return;const bots=Object.keys(botCountries);if(bots.length===0)return;const bot=bots[Math.floor(Math.random()*bots.length)];const phrase=botPhrases[Math.floor(Math.random()*botPhrases.length)];addChatMessage(`Бот ${bot}`,'bot',phrase)},interval+Math.random()*10000)}
 function stopChatBot(){if(chatTimer){clearInterval(chatTimer);chatTimer=null}}
@@ -332,7 +402,7 @@ function renderChat(){const container=document.getElementById('chatMessages');if
 window.sendChatMessage=function(){const input=document.getElementById('chatInput');const text=input.value.trim();if(!text)return;addChatMessage(myPlayerName,'me',text);input.value=''}
 window.toggleChat=function(){chatVisible=!chatVisible;document.getElementById('chatContainer').style.display=chatVisible?'flex':'none'}
 function listenChat(){if(!currentRoomCode)return;onSnapshot(doc(db,"rooms",currentRoomCode),(d)=>{if(!d.exists())return;const data=d.data();const chats=data.chat||[];if(chats.length>chatMessages.length){chatMessages=chats;renderChat()}})}
-function startCrisisTimer(){if(crisisTimer)clearInterval(crisisTimer);crisisTimer=setInterval(checkMoodCrisis,15000)}
+function startCrisisTimer(){if(crisisTimer)clearInterval(crisisTimer);crisisTimer=setInterval(checkMoodCrisis,600000)}
 function stopCrisisTimer(){if(crisisTimer){clearInterval(crisisTimer);crisisTimer=null}}
 function checkMoodCrisis(){if(currentCrisis)return;if(myMood>=25&&myMood<40)triggerCrisis('МЯТЕЖ','Мятеж!',0.6);else if(myMood>=10&&myMood<25)triggerCrisis('МИТИНГ','Митинг!',0.4);else if(myMood<10&&myMood>=0)triggerCrisis('ПЕРЕВОРОТ','Переворот!',0.2)}
 function triggerCrisis(t,m,w){currentCrisis={type:t,winChance:w};const o=document.createElement('div');o.className='crisis-overlay';o.id='crisisOverlay';o.innerHTML=`<div class="crisis-box"><h2>⚠️ ${t}!</h2><p>${m}</p><p style="color:#f59e0b">Шанс: ${Math.floor(w*100)}%</p><button class="fight-btn" onclick="fightCrisis()">⚔️</button><button class="surrender-btn" onclick="surrenderCrisis()">😔</button></div>`;document.body.appendChild(o)}
@@ -342,7 +412,7 @@ function showGameOver(m){stopGameTimers();document.getElementById('gameOverMessa
 window.restartGame=function(){deadCountries={};if(gameMode==='single'){myResources=120;myMoney=1000;myPopulation=100;myMood=50;myInfantry=10;myArtillery=0;myAirForce=0;myNavy=0;myMissiles=0;myHouses=0;myFactories=0;myFarms=0;alliances=[];myAlliance=null;myAllianceData=null;allianceChatMessages=[];botCountries={};playerRelations={};completedMissions={};currentCrisis=null;tradeCount=0;countriesCaptured=0;totalAlliances=0;warsWon=0;crisisSurvived=0;unlockedAchievements=[];unlockedTechs=[];updateStats();saveGame();updateAllianceButton();startSinglePlayerGame()}else showScreen('mainMenu')};
 function startGameTimers(){if(gameTimer)clearInterval(gameTimer);let incomeMult=1;if(unlockedTechs.includes('industry'))incomeMult=1.5;gameTimer=setInterval(()=>{const income=Math.floor(myPopulation*(1+myFactories*0.2)*incomeMult)*globalBonuses.income;myMoney+=income;let popGrowth=Math.floor(myMood/20)+myFarms;if(unlockedTechs.includes('medicine'))popGrowth=Math.floor(popGrowth*1.5);if(myMood>60)myPopulation+=popGrowth;if(myMood<30){myPopulation-=Math.floor((60-myMood)/20);if(myPopulation<10)myPopulation=10}if(myMood<50)myMood+=1;if(myMood>50)myMood-=1;updateStats();checkMissions();checkAchievements();saveGame();if(gameMode==='multiplayer')updateRoomPlayerStats()},30000);startCrisisTimer();startEventTimer()}
 function stopGameTimers(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}stopCrisisTimer();stopBots();stopEventTimer()}
-function startEventTimer(){if(eventTimer)clearInterval(eventTimer);eventTimer=setInterval(()=>{if(Math.random()<0.3)triggerRandomEvent();if(Math.random()<0.1)triggerSpecialEvent()},60000)}
+function startEventTimer(){if(eventTimer)clearInterval(eventTimer);eventTimer=setInterval(()=>{if(Math.random()<0.3)triggerRandomEvent();if(Math.random()<0.1)triggerSpecialEvent()},600000)}
 function stopEventTimer(){if(eventTimer){clearInterval(eventTimer);eventTimer=null}}
 function triggerRandomEvent(){const ev=randomEvents[Math.floor(Math.random()*randomEvents.length)];const o=document.createElement('div');o.className='event-overlay';o.id='eventOverlay';o.innerHTML=`<div class="event-box"><h2>📰 Событие!</h2><p>${ev.text}</p><button class="btn-ok" onclick="closeEvent()">ОК</button></div>`;document.body.appendChild(o);ev.effect();updateStats();saveGame()}
 function triggerSpecialEvent(){const ev=specialEvents[Math.floor(Math.random()*specialEvents.length)];const o=document.createElement('div');o.className='event-overlay';o.id='eventOverlay';o.innerHTML=`<div class="event-box"><h2>🏆 Событие!</h2><p>${ev.text}</p><div class="btn-row"><button class="btn-yes" onclick="acceptSpecial()">✅</button><button class="btn-no" onclick="declineSpecial()">❌</button></div></div>`;document.body.appendChild(o);window._currentSpecial=ev}
@@ -354,7 +424,30 @@ window.closeEvent=function(){const o=document.getElementById('eventOverlay');if(
 function checkMissions(){const today=new Date().toDateString();if(!completedMissions.date||completedMissions.date!==today){completedMissions={date:today,done:[]}}missions.forEach(m=>{if(!completedMissions.done.includes(m.id)&&m.check()){completedMissions.done.push(m.id);if(m.reward.resources)myResources+=m.reward.resources;if(m.reward.money)myMoney+=m.reward.money;updateStats();saveGame()}})}
 function checkAchievements(){achievements.forEach(a=>{if(!unlockedAchievements.includes(a.id)&&a.check()){unlockedAchievements.push(a.id);if(a.reward.resources)myResources+=a.reward.resources;if(a.reward.money)myMoney+=a.reward.money;if(a.reward.mood)myMood=Math.min(100,myMood+a.reward.mood);updateStats();saveGame();showAchievementUnlock(a)}})}
 function showAchievementUnlock(a){const container=document.getElementById('resultContainer');container.innerHTML=`<div class="result-overlay"><div class="result-box"><h2>🎖️ Достижение!</h2><p style="font-size:24px;margin-bottom:10px">${a.icon}</p><p><b>${a.name}</b><br>${a.desc}</p><p style="color:#f59e0b;font-weight:bold">${a.rewardText}</p><button onclick="closeResult()">✅ Отлично!</button></div></div>`}
-function updateStats(){document.getElementById('statMoney').textContent=myMoney;document.getElementById('statPopulation').textContent=myPopulation;document.getElementById('statMood').textContent=myMood;document.getElementById('statInfantry').textContent=myInfantry;document.getElementById('statArtillery').textContent=myArtillery;document.getElementById('statAirForce').textContent=myAirForce;document.getElementById('statNavy').textContent=myNavy;document.getElementById('statMissiles').textContent=myMissiles;document.getElementById('statHouses').textContent=myHouses;document.getElementById('statFactories').textContent=myFactories;document.getElementById('statFarms').textContent=myFarms;document.getElementById('statResources').textContent=myResources;document.getElementById('totalArmyPower').textContent=Math.floor(getTotalArmy());const b=document.getElementById('bonusIndicator');const arr=[];if(globalBonuses.income>1)arr.push(`💰${globalBonuses.income}x`);if(globalBonuses.resources>1)arr.push(`💎${globalBonuses.resources}x`);if(globalBonuses.army>1)arr.push(`⚔️${globalBonuses.army}x`);if(arr.length){b.textContent='🎁 '+arr.join(' ');b.style.display='block'}else b.style.display='none'}
+function updateStats(){
+const sm=document.getElementById('statMoney');if(sm)sm.textContent=myMoney;
+const sp=document.getElementById('statPopulation');if(sp)sp.textContent=myPopulation;
+const smood=document.getElementById('statMood');if(smood)smood.textContent=myMood;
+const si=document.getElementById('statInfantry');if(si)si.textContent=myInfantry;
+const sa=document.getElementById('statArtillery');if(sa)sa.textContent=myArtillery;
+const saf=document.getElementById('statAirForce');if(saf)saf.textContent=myAirForce;
+const sn=document.getElementById('statNavy');if(sn)sn.textContent=myNavy;
+const smiss=document.getElementById('statMissiles');if(smiss)smiss.textContent=myMissiles;
+const sh=document.getElementById('statHouses');if(sh)sh.textContent=myHouses;
+const sf=document.getElementById('statFactories');if(sf)sf.textContent=myFactories;
+const sfarm=document.getElementById('statFarms');if(sfarm)sfarm.textContent=myFarms;
+const sr=document.getElementById('statResources');if(sr)sr.textContent=myResources;
+const tap=document.getElementById('totalArmyPower');if(tap)tap.textContent=Math.floor(getTotalArmy());
+const b=document.getElementById('bonusIndicator');
+if(b){
+const arr=[];
+if(globalBonuses.income>1)arr.push(`💰${globalBonuses.income}x`);
+if(globalBonuses.resources>1)arr.push(`💎${globalBonuses.resources}x`);
+if(globalBonuses.army>1)arr.push(`⚔️${globalBonuses.army}x`);
+if(arr.length){b.textContent='🎁 '+arr.join(' ');b.style.display='block'}
+else b.style.display='none'
+}
+}
 function updateRoomPlayerStats(){if(!currentRoomCode)return;const statsRef=doc(db,"rooms",currentRoomCode);getDoc(statsRef).then(d=>{if(!d.exists())return;const data=d.data();const ps=data.playerStats||{};ps[myPlayerName]={country:myCountry,army:Math.floor(getTotalArmy()),resources:myResources,money:myMoney,mood:myMood};updateDoc(statsRef,{playerStats:ps})})}
 function updateAllianceButton(){document.getElementById('myAllianceBtn').style.display=myAllianceData?'block':'none'}
 function startSinglePlayerGame(){showScreen('gameScreen');const displayName=customName||myCountry;document.getElementById('playerCountry').textContent=displayName;document.getElementById('statResources').textContent=myResources;highlightMyCountry(myCountry);restoreAlliesVisual();startGameTimers();startBots();updateStats();updatePlayersList();updateMissionPanel();updateAllianceButton();document.getElementById('chatContainer').style.display='none';document.getElementById('chatToggle').style.display='block';chatVisible=false}
@@ -369,10 +462,15 @@ let col='rgba(251,191,36,.2)',ic='🤖';
 if(isA){col='rgba(74,222,128,.3)';ic='🤝'}
 else if(r<=10){col='rgba(220,38,38,.2)';ic='⚠️'}
 else if(r>=70){col='rgba(74,222,128,.1)';ic='😊'}
-h+=`<div style="padding:3px;margin:2px 0;background:${col};border-radius:4px;font-size:10px">${ic} ${c} (${r}%)</div>`
+const captured=b.capturedCountries&&b.capturedCountries.length>0?`<br>🏴 ${b.capturedCountries.length} захв.`:'';
+h+=`<div style="padding:3px;margin:2px 0;background:${col};border-radius:4px;font-size:10px">${ic} ${c} (${r}%)${captured}</div>`
 });
-Object.entries(deadCountries).forEach(([c,killer])=>{
-h+=`<div style="padding:3px;margin:2px 0;background:rgba(0,0,0,.1);border-radius:4px;font-size:10px;text-decoration:line-through;opacity:0.5">💀 ${c} (захвачена ${killer})</div>`
+Object.entries(deadCountries).forEach(([c,info])=>{
+if(info.owner&&info.owner!==info.killer){
+h+=`<div style="padding:3px;margin:2px 0;background:rgba(0,0,0,.1);border-radius:4px;font-size:10px;text-decoration:line-through;opacity:0.5">💀 ${c} (захвачена ${info.killer}, владеет ${info.owner})</div>`
+}else{
+h+=`<div style="padding:3px;margin:2px 0;background:rgba(0,0,0,.1);border-radius:4px;font-size:10px;text-decoration:line-through;opacity:0.5">💀 ${c} (захвачена ${info.killer})</div>`
+}
 });
 }else{
 Object.entries(roomPlayerStats).forEach(([name,stats])=>{
@@ -387,7 +485,7 @@ l.innerHTML=h
 }
 function updateRelationsList(){const l=document.getElementById('relationsList');let h='';Object.entries(playerRelations).forEach(([c,r])=>{if(!botCountries[c])return;let cls=r>=70?'good':r<=10?'bad':'neutral';h+=`<div class="relation-item"><span>${c} ${alliances.includes(c)?'🤝':''}</span><div class="relation-bar"><div class="relation-fill ${cls}" style="width:${r}%"></div></div><span>${r}%</span></div>`});l.innerHTML=h||'<p style="color:#666">Нет</p>'}
 function updateMissionPanel(){const today=new Date().toDateString();if(!completedMissions.date||completedMissions.date!==today){completedMissions={date:today,done:[]}}const panel=document.getElementById('missionPanel');const list=document.getElementById('missionList');let h='';missions.forEach(m=>{const done=completedMissions.done.includes(m.id);h+=`<div class="mission-item ${done?'done':''}"><span>${m.text}</span>${done?'<span>✅</span>':''}</div>`});list.innerHTML=h;panel.classList.add('active')}
-function updateLeaderboard(){const list=document.getElementById('leaderboardList');if(!list)return;let players=[];players.push({name:myPlayerName,country:myCountry,score:Math.floor(getTotalArmy())+myMoney+myResources,isMe:true});Object.entries(botCountries).forEach(([c,b])=>{players.push({name:c,country:c,score:b.army+b.money+b.resources,isMe:false})});const allBots=allCountries.filter(c=>c!==myCountry&&!botCountries[c]);allBots.forEach(c=>{players.push({name:c,country:c,score:100+Math.floor(Math.random()*500),isMe:false})});players.sort((a,b)=>b.score-a.score);let h='';players.slice(0,10).forEach((p,i)=>{const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`;h+=`<div class="leaderboard-item ${p.isMe?'me':''}"><span class="rank">${medal}</span><span class="name">${p.name}<br><small>${p.country}</small></span><span class="score">${p.score}</span></div>`});list.innerHTML=h}
+function updateLeaderboard(){const list=document.getElementById('leaderboardList');if(!list)return;let players=[];players.push({name:myPlayerName,country:myCountry,score:Math.floor(getTotalArmy())+myMoney+myResources,isMe:true});Object.entries(botCountries).forEach(([c,b])=>{players.push({name:c,country:c,score:b.army+b.money+b.resources+(b.capturedCountries?b.capturedCountries.length*100:0),isMe:false})});const allBots=allCountries.filter(c=>c!==myCountry&&!botCountries[c]);allBots.forEach(c=>{players.push({name:c,country:c,score:100+Math.floor(Math.random()*500),isMe:false})});players.sort((a,b)=>b.score-a.score);let h='';players.slice(0,10).forEach((p,i)=>{const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`;h+=`<div class="leaderboard-item ${p.isMe?'me':''}"><span class="rank">${medal}</span><span class="name">${p.name}<br><small>${p.country}</small></span><span class="score">${p.score}</span></div>`});list.innerHTML=h}
 function updateAchievementsList(){const list=document.getElementById('achievementsList');if(!list)return;let h='';achievements.forEach(a=>{const unlocked=unlockedAchievements.includes(a.id);h+=`<div class="achievement-item ${unlocked?'unlocked':'locked'}"><span class="status">${unlocked?'✅':'🔒'}</span><h4>${a.icon} ${a.name}</h4><p>${a.desc}</p><div class="reward">Награда: ${a.rewardText}</div></div>`});list.innerHTML=h}
 function updateTechList(){const list=document.getElementById('techList');if(!list)return;let h='';technologies.forEach(t=>{const unlocked=unlockedTechs.includes(t.id);h+=`<div class="tech-item ${unlocked?'unlocked':'locked'}"><span class="status">${unlocked?'✅':'🔒'}</span><h4>${t.name}</h4><p>${t.desc}</p><div class="cost">Стоимость: ${t.cost}💰</div>${unlocked?'':`<button onclick="unlockTech('${t.id}')" style="margin-top:8px;background:#4ade80;color:#1a1a2e;border:none;padding:6px 12px;border-radius:6px;cursor:pointer">Исследовать</button>`}</div>`});list.innerHTML=h}
 window.unlockTech=function(techId){const tech=technologies.find(t=>t.id===techId);if(!tech)return;if(unlockedTechs.includes(techId)){alert('✅ Уже исследовано!');return}if(myMoney<tech.cost){alert(`⚠️ Нужно ${tech.cost}💰`);return}myMoney-=tech.cost;unlockedTechs.push(techId);updateStats();saveGame();alert(`✅ "${tech.name}" исследована!`);updateTechList()};
@@ -397,8 +495,8 @@ window.tradeSell=function(botName,amount){const bot=botCountries[botName];if(!bo
 async function loadUpdate(){try{const d=await getDoc(doc(db,"settings","general"));if(d.exists()){const x=d.data();if(x.news){document.getElementById('newsBanner').textContent='📢 '+x.news;document.getElementById('newsBanner').style.display='block';document.getElementById('updateText').value=x.news}if(x.bonuses)globalBonuses=x.bonuses}}catch(e){}}loadUpdate();
 window.checkPassword=function(){const pass=document.getElementById('authorPass').value.trim();if(pass===AUTHOR_PASSWORD){document.getElementById('authorPass').value='';showScreen('editorScreen')}else{alert('❌ Неверный пароль!');document.getElementById('authorPass').value=''}};
 window.saveUpdate=async function(){const t=document.getElementById('updateText').value;try{await setDoc(doc(db,"settings","general"),{news:t,bonuses:globalBonuses});alert('✅ Опубликовано!');showScreen('mainMenu')}catch(e){alert('Ошибка: '+e.message)}};
-window.setBonus=async function(t,v){globalBonuses[t]=v;try{await setDoc(doc(db,"settings","general"),{bonuses:globalBonuses},{merge:true});alert(`✅ ${t} x${v}`);updateStats()}catch(e){}};
-window.clearBonuses=async function(){globalBonuses={income:1,resources:1,army:1};try{await setDoc(doc(db,"settings","general"),{bonuses:globalBonuses},{merge:true});alert('✅ Сброшено');updateStats()}catch(e){}};
+window.setBonus=async function(t,v){globalBonuses[t]=v;try{await setDoc(doc(db,"settings","general"),{bonuses:globalBonuses},{merge:true});alert(`✅ ${t} x${v}`);updateStats()}catch(e){alert('Ошибка: '+e.message)}};
+window.clearBonuses=async function(){globalBonuses={income:1,resources:1,army:1};try{await setDoc(doc(db,"settings","general"),{bonuses:globalBonuses},{merge:true});alert('✅ Сброшено');updateStats()}catch(e){alert('Ошибка: '+e.message)}};
 window.openModal=function(id){if(id==='relationsModal')updateRelationsList();if(id==='missionsModal')updateMissionsModal();if(id==='tradeModal')updateTradeList();if(id==='techModal')updateTechList();if(id==='ratingModal'){updateLeaderboard();updateAchievementsList();}if(id==='allianceMainModal')updateAllianceMain();if(id==='myAllianceModal')updateMyAlliance();document.getElementById(id).classList.add('active')};
 window.closeModal=function(id){document.getElementById(id).classList.remove('active')};
 window.showRatingTab=function(tab){if(tab==='leaders'){document.getElementById('leadersTab').style.display='block';document.getElementById('achievementsTab').style.display='none';updateLeaderboard();}else{document.getElementById('leadersTab').style.display='none';document.getElementById('achievementsTab').style.display='block';updateAchievementsList();}};
@@ -411,7 +509,12 @@ window.spyOnCountry=function(targetName,targetCountry){const bot=botCountries[ta
 window.selectAllianceFlag=function(el){document.querySelectorAll('#allianceFlagOptions .flag-option').forEach(f=>f.classList.remove('selected'));el.classList.add('selected');pendingAllianceFlag=el.dataset.flag};
 window.createAllianceFinal=function(){const name=document.getElementById('allianceName').value.trim();if(!name){alert('⚠️ Введите название!');return}if(myMoney<500){alert('⚠️ Нужно 500💰');return}myMoney-=500;myAllianceData={name:name,flag:pendingAllianceFlag,leader:myPlayerName,members:[{name:myPlayerName,country:myCountry,rank:'leader'}],chat:[],created:Date.now()};myAlliance=name;alliances=[];updateStats();saveGame();updateAllianceButton();closeModal('createAllianceModal');alert(`✅ Альянс "${name}" создан!`);addChatMessage('Система','bot',`🏰 Создан альянс "${name}"!`)};
 window.updateAllianceMain=function(){const c=document.getElementById('allianceMainContent');if(myAllianceData){c.innerHTML=`<div style="padding:15px;background:rgba(74,222,128,.1);border-radius:8px;margin-bottom:10px"><h3>${myAllianceData.flag} ${myAllianceData.name}</h3><p style="font-size:12px">Лидер: ${myAllianceData.leader}</p><p style="font-size:12px">Участников: ${myAllianceData.members.length}/10</p></div><button onclick="closeModal('allianceMainModal');openModal('myAllianceModal')" style="background:#4ade80;color:#1a1a2e;width:100%;padding:10px;border-radius:8px;border:none;cursor:pointer;font-weight:bold">🏰 Мой альянс</button><button onclick="leaveAlliance()" style="background:#e94560;color:#fff;width:100%;padding:10px;border-radius:8px;border:none;cursor:pointer;margin-top:8px">🚪 Покинуть альянс</button>`}else{c.innerHTML=`<p style="text-align:center;color:#666;margin:20px 0">Вы не состоите в альянсе</p><button onclick="closeModal('allianceMainModal');openModal('createAllianceModal')" style="background:#4ade80;color:#1a1a2e;width:100%;padding:12px;border-radius:8px;border:none;cursor:pointer;font-weight:bold;font-size:16px">✨ Создать альянс (500💰)</button><p style="font-size:11px;color:#888;text-align:center;margin-top:10px">Максимум 10 участников<br>Добавляйте только союзников</p>`}};
-window.updateMyAlliance=function(){if(!myAllianceData)return;const title=document.getElementById('myAllianceTitle');title.textContent=`${myAllianceData.flag} ${myAllianceData.name}`;const info=document.getElementById('myAllianceInfo');const myMember=myAllianceData.members.find(m=>m.name===myPlayerName);const myRank=myMember?myMember.rank:'member';const isLeader=myRank==='leader';const isOfficer=myRank==='officer';info.innerHTML=`<div style="padding:10px;background:rgba(0,0,0,.04);border-radius:8px;margin-bottom:10px"><p style="font-size:12px"><b>Ваш ранг:</b> <span class="rank-badge ${myRank}">${myRank==='leader'?'👑 Лидер':myRank==='officer'?'⭐ Офицер':'🎖️ Рядовой'}</span></p><p style="font-size:12px"><b>Участников:</b> ${myAllianceData.members.length}/10</p><p style="font-size:12px"><b>Общая армия:</b> ${Math.floor(getAllianceArmy())}</p></div>`;const membersDiv=document.getElementById('myAllianceMembers');let mh='<h4 style="margin:10px 0 5px 0">👥 Участники:</h4>';myAllianceData.members.forEach(m=>{const bot=botCountries[m.country];const army=bot?bot.army:0;mh+=`<div class="alliance-member ${m.rank}"><div><b>${m.name}</b><br><small>${m.country} ⚔️${army}</small></div><span class="rank-badge ${m.rank}">${m.rank==='leader'?'👑':m.rank==='officer'?'⭐':'🎖️'}</span>${isLeader&&m.rank!=='leader'?`<button onclick="changeRank('${m.name}','${m.rank==='officer'?'member':'officer'}')" style="margin-left:5px;padding:2px 6px;font-size:10px;border-radius:4px;border:none;background:#3b82f6;color:#fff;cursor:pointer">${m.rank==='officer'?'Понизить':'Повысить'}</button>`:''}${isLeader&&m.rank!=='leader'?`<button onclick="kickMember('${m.name}')" style="margin-left:3px;padding:2px 6px;font-size:10px;border-radius:4px;border:none;background:#e94560;color:#fff;cursor:pointer">✕</button>`:''}</div>`});membersDiv.innerHTML=mh;const actionsDiv=document.getElementById('myAllianceActions');let ah='';if(isLeader||isOfficer){ah+=`<h4 style="margin:10px 0 5px 0">👥 Добавить союзника:</h4><div style="display:flex;flex-wrap:wrap;gap:4px">`;const allies=alliances.filter(c=>!myAllianceData.members.find(m=>m.country===c));if(allies.length===0){ah+='<p style="font-size:11px;color:#888">Нет доступных союзников</p>'}else{allies.forEach(c=>{ah+=`<button onclick="inviteToAlliance('${c}')" style="padding:4px 8px;font-size:11px;background:#4ade80;color:#1a1a2e;border:none;border-radius:4px;cursor:pointer">+${c}</button>`})}ah+='</div>'}if(isLeader){ah+=`<div style="margin-top:10px;padding:10px;background:rgba(0,0,0,.04);border-radius:8px"><label style="font-size:12px;font-weight:bold">✏️ Название:</label><input type="text" id="editAllianceName" value="${myAllianceData.name}" maxlength="30" style="margin:5px 0"><label style="font-size:12px;font-weight:bold">🚩 Флаг:</label><div class="flag-options" style="margin:5px 0">${['⚔️','🛡️','👑','🦅','🐉','🏴'].map(f=>`<div class="flag-option ${myAllianceData.flag===f?'selected':''}" data-flag="${f}" onclick="changeAllianceFlag('${f}',this)">${f}</div>`).join('')}</div><button onclick="saveAllianceEdits()" style="width:100%;padding:8px;background:#4ade80;color:#1a1a2e;border:none;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:5px">💾 Сохранить</button></div>`}actionsDiv.innerHTML=ah;const chatDiv=document.getElementById('allianceChat');chatDiv.innerHTML=myAllianceData.chat.slice(-20).map(m=>`<div class="alliance-chat-msg"><span class="author">${m.author}:</span> ${m.text}</div>`).join('');chatDiv.scrollTop=chatDiv.scrollHeight;updateRaidSection()};
+window.updateMyAlliance=function(){if(!myAllianceData)return;const title=document.getElementById('myAllianceTitle');title.textContent=`${myAllianceData.flag} ${myAllianceData.name}`;const info=document.getElementById('myAllianceInfo');
+let myMember=myAllianceData.members.find(m=>m.name===myPlayerName);
+if(!myMember&&myAllianceData.leader===myPlayerName){myMember={name:myPlayerName,country:myCountry,rank:'leader'};myAllianceData.members.push(myMember)}
+const myRank=myMember?myMember.rank:'member';
+const isLeader=myRank==='leader';const isOfficer=myRank==='officer';
+info.innerHTML=`<div style="padding:10px;background:rgba(0,0,0,.04);border-radius:8px;margin-bottom:10px"><p style="font-size:12px"><b>Ваш ранг:</b> <span class="rank-badge ${myRank}">${myRank==='leader'?'👑 Лидер':myRank==='officer'?'⭐ Офицер':'🎖️ Рядовой'}</span></p><p style="font-size:12px"><b>Участников:</b> ${myAllianceData.members.length}/10</p><p style="font-size:12px"><b>Общая армия:</b> ${Math.floor(getAllianceArmy())}</p></div>`;const membersDiv=document.getElementById('myAllianceMembers');let mh='<h4 style="margin:10px 0 5px 0">👥 Участники:</h4>';myAllianceData.members.forEach(m=>{const bot=botCountries[m.country];const army=bot?bot.army:0;mh+=`<div class="alliance-member ${m.rank}"><div><b>${m.name}</b><br><small>${m.country} ⚔️${army}</small></div><span class="rank-badge ${m.rank}">${m.rank==='leader'?'👑':m.rank==='officer'?'⭐':'🎖️'}</span>${isLeader&&m.rank!=='leader'?`<button onclick="changeRank('${m.name}','${m.rank==='officer'?'member':'officer'}')" style="margin-left:5px;padding:2px 6px;font-size:10px;border-radius:4px;border:none;background:#3b82f6;color:#fff;cursor:pointer">${m.rank==='officer'?'Понизить':'Повысить'}</button>`:''}${isLeader&&m.rank!=='leader'?`<button onclick="kickMember('${m.name}')" style="margin-left:3px;padding:2px 6px;font-size:10px;border-radius:4px;border:none;background:#e94560;color:#fff;cursor:pointer">✕</button>`:''}</div>`});membersDiv.innerHTML=mh;const actionsDiv=document.getElementById('myAllianceActions');let ah='';if(isLeader||isOfficer){ah+=`<h4 style="margin:10px 0 5px 0">👥 Добавить союзника:</h4><div style="display:flex;flex-wrap:wrap;gap:4px">`;const allies=alliances.filter(c=>!myAllianceData.members.find(m=>m.country===c));if(allies.length===0){ah+='<p style="font-size:11px;color:#888">Нет доступных союзников</p>'}else{allies.forEach(c=>{ah+=`<button onclick="inviteToAlliance('${c}')" style="padding:4px 8px;font-size:11px;background:#4ade80;color:#1a1a2e;border:none;border-radius:4px;cursor:pointer">+${c}</button>`})}ah+='</div>'}if(isLeader){ah+=`<div style="margin-top:10px;padding:10px;background:rgba(0,0,0,.04);border-radius:8px"><label style="font-size:12px;font-weight:bold">✏️ Название:</label><input type="text" id="editAllianceName" value="${myAllianceData.name}" maxlength="30" style="margin:5px 0"><label style="font-size:12px;font-weight:bold">🚩 Флаг:</label><div class="flag-options" style="margin:5px 0">${['⚔️','🛡️','👑','🦅','🐉','🏴'].map(f=>`<div class="flag-option ${myAllianceData.flag===f?'selected':''}" data-flag="${f}" onclick="changeAllianceFlag('${f}',this)">${f}</div>`).join('')}</div><button onclick="saveAllianceEdits()" style="width:100%;padding:8px;background:#4ade80;color:#1a1a2e;border:none;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:5px">💾 Сохранить</button></div>`}actionsDiv.innerHTML=ah;const chatDiv=document.getElementById('allianceChat');chatDiv.innerHTML=myAllianceData.chat.slice(-20).map(m=>`<div class="alliance-chat-msg"><span class="author">${m.author}:</span> ${m.text}</div>`).join('');chatDiv.scrollTop=chatDiv.scrollHeight;updateRaidSection()};
 function getAllianceArmy(){let total=0;myAllianceData.members.forEach(m=>{const bot=botCountries[m.country];if(bot)total+=bot.army});total+=getTotalArmy();return total}
 window.changeRank=function(memberName,newRank){if(!myAllianceData)return;const member=myAllianceData.members.find(m=>m.name===memberName);if(member){member.rank=newRank;saveGame();updateMyAlliance();alert(`✅ Ранг ${memberName} изменён!`)}};
 window.kickMember=function(memberName){if(!myAllianceData)return;if(!confirm(`Исключить ${memberName}?`))return;myAllianceData.members=myAllianceData.members.filter(m=>m.name!==memberName);const allyCountry=myAllianceData.members.find(m=>m.name===memberName);if(allyCountry){alliances=alliances.filter(c=>c!==allyCountry.country)}saveGame();updateMyAlliance();alert(`✅ ${memberName} исключён!`)};
