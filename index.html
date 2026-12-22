@@ -290,29 +290,106 @@ const strongest=others.reduce((max,c)=>{
 const power=c===myCountry?getTotalArmy():(botCountries[c]?.army||50);
 return power>max.power?{country:c,power}:max;
 },{country:null,power:0});
+const enemies=others.filter(c=>{
+const rel=c===myCountry?(playerRelations[bc]||50):(bot.relations[c]||50);
+return rel<30;
+}).sort((a,b)=>{
+const relA=a===myCountry?(playerRelations[bc]||50):(bot.relations[a]||50);
+const relB=b===myCountry?(playerRelations[bc]||50):(bot.relations[b]||50);
+return relA-relB;
+});
 const a=Math.random();
 if(bot.factories>0)bot.money+=bot.factories*50;
 if(bot.farms>0)bot.resources+=bot.farms*10;
-if(bot.money>=300&&bot.factories<5&&a<0.3){
+if(isWeak&&bot.resources<100){
+bot.resources+=20;
+bot.mood+=5;
+if(a<0.3&&strongest.country){
+const rt=strongest.country;
+bot.relations[rt]=Math.min(100,bot.relations[rt]+10);
+if(rt===myCountry)playerRelations[bc]=Math.min(100,(playerRelations[bc]||50)+10);
+botChatMessage(bc,`🕊️ Ищу защиты у ${rt}...`);
+}
+return;
+}
+if(isWeak&&bot.resources>=100){
+if(bot.money>=300&&bot.factories<5&&a<0.4){
 bot.money-=300;bot.factories++;
-botChatMessage(bc,`🏭 Построил завод! Теперь их ${bot.factories}`);
+botChatMessage(bc,`🏭 Строю экономику! Заводов: ${bot.factories}`);
 return;
 }
-if(bot.resources>=200&&bot.farms<5&&a<0.3){
-bot.resources-=200;bot.farms++;
-botChatMessage(bc,`🌾 Построил ферму! Теперь их ${bot.farms}`);
-return;
-}
-if(bot.resources>=150&&bot.houses<5&&a<0.2){
-bot.resources-=150;bot.houses++;
-bot.mood=Math.min(100,bot.mood+5);
-return;
-}
-if(bot.resources>=100&&a<0.4){
+if(bot.resources>=100&&a<0.5){
 bot.resources-=100;bot.army+=10;
+botChatMessage(bc,`💪 Укрепляю армию!`);
 return;
 }
-if(bot.money>=500&&bot.unlockedTechs.length<3&&a<0.2){
+}
+if(!isWeak&&a<0.2&&strongest.country){
+const rt=strongest.country;
+const rel=rt===myCountry?(playerRelations[bc]||50):(bot.relations[rt]||50);
+if(rel<70){
+bot.relations[rt]=Math.min(100,bot.relations[rt]+8);
+if(rt===myCountry)playerRelations[bc]=Math.min(100,(playerRelations[bc]||50)+8);
+botChatMessage(bc,`🤝 Улучшаю отношения с ${rt}`);
+return;
+}
+}
+if(enemies.length>0&&myPower>avgPower){
+const target=enemies[0];
+const rel=target===myCountry?(playerRelations[bc]||50):(bot.relations[target]||50);
+const targetPower=target===myCountry?getTotalArmy():(botCountries[target]?.army||50);
+if(rel<20&&myPower>targetPower*1.3&&a<0.4){
+if(target===myCountry){
+if(myPower>getTotalArmy()*1.5){
+showGameOver(`Бот ${bc} отомстил и захватил страну!`);
+}else{
+myInfantry+=5;myMood-=5;updateStats();
+botChatMessage(bc,`😡 Отмстил ${myCountry}!`);
+}
+}else if(botCountries[target]){
+const tb=botCountries[target];
+bot.resources+=tb.resources;bot.money+=tb.money;
+bot.army+=Math.floor(tb.army/2);
+bot.factories+=tb.factories||0;bot.farms+=tb.farms||0;
+bot.houses+=tb.houses||0;
+bot.capturedCountries.push(target);
+deadCountries[target]={killer:bc,owner:bc};
+const p=document.querySelector(`[data-country="${target}"]`);
+if(p){p.classList.remove('friend','ally','hostile');p.classList.add('player');p.style.fill=botColors[bc]||PLAYER_COLOR;}
+botChatMessage(bc,`⚔️ Отомстил ${target}! Захватил!`);
+updatePlayersList();
+}
+return;
+}
+}
+if(!isWeak&&weakest.country&&a<0.3){
+const t=weakest.country;
+const rel=t===myCountry?(playerRelations[bc]||50):(bot.relations[t]||50);
+const tPower=t===myCountry?getTotalArmy():(botCountries[t]?.army||50);
+if(rel<40&&myPower>tPower*1.5){
+if(t===myCountry){
+if(myPower>getTotalArmy()*1.5){
+showGameOver(`Бот ${bc} расширил империю!`);
+}else{
+myInfantry+=5;myMood-=5;updateStats();
+}
+}else if(botCountries[t]){
+const tb=botCountries[t];
+bot.resources+=tb.resources;bot.money+=tb.money;
+bot.army+=Math.floor(tb.army/2);
+bot.factories+=tb.factories||0;bot.farms+=tb.farms||0;
+bot.houses+=tb.houses||0;
+bot.capturedCountries.push(t);
+deadCountries[t]={killer:bc,owner:bc};
+const p=document.querySelector(`[data-country="${t}"]`);
+if(p){p.classList.remove('friend','ally','hostile');p.classList.add('player');p.style.fill=botColors[bc]||PLAYER_COLOR;}
+botChatMessage(bc,`🗺️ Расширяю границы! Захватил ${t}!`);
+updatePlayersList();
+}
+return;
+}
+}
+if(bot.money>=500&&bot.unlockedTechs.length<3&&a<0.15){
 const availableTechs=technologies.filter(t=>!bot.unlockedTechs.includes(t.id));
 if(availableTechs.length>0){
 const tech=availableTechs[Math.floor(Math.random()*availableTechs.length)];
@@ -324,77 +401,23 @@ return;
 }
 }
 }
-if(isWeak&&bot.resources<100){
-bot.resources+=20;
-bot.mood+=5;
+if(bot.money>=300&&bot.factories<5&&a<0.25){
+bot.money-=300;bot.factories++;
+botChatMessage(bc,`🏭 Построил завод! Теперь их ${bot.factories}`);
 return;
 }
-if(!isWeak&&weakest.country){
-const rel=weakest.country===myCountry?(playerRelations[bc]||50):(bot.relations[weakest.country]||50);
-if(rel<25&&myPower>weakest.power*1.5&&a<0.15){
-const t=weakest.country;
-if(t===myCountry){
-if(bot.army>getTotalArmy()*1.5){
-showGameOver(`Бот ${bc} захватил страну!`);
-}else{
-myInfantry+=5;
-myMood-=5;
-updateStats();
-}
-}else if(botCountries[t]){
-const tb=botCountries[t];
-bot.resources+=tb.resources;
-bot.money+=tb.money;
-bot.army+=Math.floor(tb.army/2);
-bot.factories+=tb.factories||0;
-bot.farms+=tb.farms||0;
-bot.houses+=tb.houses||0;
-bot.capturedCountries.push(t);
-deadCountries[t]={killer:bc,owner:bc};
-const p=document.querySelector(`[data-country="${t}"]`);
-if(p){
-p.classList.remove('friend','ally','hostile');
-p.classList.add('player');
-p.style.fill=botColors[bc]||PLAYER_COLOR;
-}
-botChatMessage(bc,`⚔️ Захватил ${t}! Теперь это моя территория!`);
-updatePlayersList();
-}
+if(bot.resources>=200&&bot.farms<5&&a<0.25){
+bot.resources-=200;bot.farms++;
+botChatMessage(bc,`🌾 Построил ферму! Теперь их ${bot.farms}`);
 return;
 }
-}
-if(isStrong&&weakest.country&&weakest.power<myPower*0.2&&a<0.1){
-const t=weakest.country;
-if(t&&t!==myCountry&&botCountries[t]){
-const tb=botCountries[t];
-bot.resources+=tb.resources;
-bot.money+=tb.money;
-bot.army+=Math.floor(tb.army/2);
-bot.factories+=tb.factories||0;
-bot.farms+=tb.farms||0;
-bot.houses+=tb.houses||0;
-bot.capturedCountries.push(t);
-deadCountries[t]={killer:bc,owner:bc};
-const p=document.querySelector(`[data-country="${t}"]`);
-if(p){
-p.classList.remove('friend','ally','hostile');
-p.classList.add('player');
-p.style.fill=botColors[bc]||PLAYER_COLOR;
-}
-botChatMessage(bc,`⚔️ Захватил ${t}! Расширяю империю!`);
-updatePlayersList();
-}
+if(bot.resources>=150&&bot.houses<5&&a<0.2){
+bot.resources-=150;bot.houses++;
+bot.mood=Math.min(100,bot.mood+5);
 return;
 }
-if(a<0.6&&strongest.country){
-const rt=strongest.country;
-bot.relations[rt]=Math.min(100,bot.relations[rt]+8);
-if(rt===myCountry)playerRelations[bc]=Math.min(100,(playerRelations[bc]||50)+8);
-return;
-}
-if(a<0.8&&bot.resources>=50){
-bot.resources-=50;
-bot.army+=8;
+if(bot.resources>=100&&a<0.3){
+bot.resources-=100;bot.army+=10;
 return;
 }
 bot.resources-=10;
